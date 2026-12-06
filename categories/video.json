@@ -1,12 +1,13 @@
 {
   "name": "Video",
   "name_ru": "Видео",
-  "summary": "A video crew for your agents: they plan and record a video, animate it in code (with a voice-over, in HTML, in 3D or as math scenes), then cut, caption and export it for each platform.",
+  "summary": "A video crew for your agents: they plan, record or generate footage, animate it in code (voice-over, HTML, 3D, math scenes), then cut, caption and export it for each platform.",
   "members": [
     "harnsy/video-director",
     "harnsy/motion-video-maker",
     "harnsy/html-video-designer",
     "harnsy/math-explainer-animator",
+    "harnsy/ai-footage-producer",
     "harnsy/video-editor",
     "harnsy/motion-designer-3d"
   ]
