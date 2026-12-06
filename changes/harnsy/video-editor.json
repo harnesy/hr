@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: plans the edit, cuts frame-accurately, burns in captions with SRT and WebVTT files, levels the sound and renders each platform's format.",
+    "Every file is measured before hand-over: format, length, loudness and true peak, with a report and a contact sheet.",
+    "Platform presets are defaults; it reads the platform's current spec page and never uploads or posts anything."
+  ]
+}

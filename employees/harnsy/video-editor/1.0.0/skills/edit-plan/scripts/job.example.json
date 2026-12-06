@@ -1,0 +1,15 @@
+{
+  "name": "spring-teaser",
+  "canvas": {"width": 1920, "height": 1080, "fps": 30},
+  "clips": [
+    {"id": "c1", "src": "footage/take-03.mp4", "in": 1.0, "out": 6.0, "gain_db": 0, "note": "opening: product on the desk"},
+    {"id": "c2", "src": "footage/screen-02.mp4", "in": 2.0, "out": 8.0, "note": "the feature, from the video director's take"}
+  ],
+  "captions": "captions.en.srt",
+  "loudness": {"target": -14, "tp": -1.5},
+  "deliver": [
+    {"preset": "vertical-9x16", "fit": "blur", "name": "spring-teaser-vertical"},
+    {"preset": "square-1x1", "fit": "crop", "focus_x": 0.4},
+    {"preset": "landscape-16x9", "fit": "pad"}
+  ]
+}
