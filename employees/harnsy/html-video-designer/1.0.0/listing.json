@@ -1,0 +1,14 @@
+{
+  "title": "HTML video designer",
+  "tags": [
+    "promo video",
+    "kinetic typography",
+    "social video",
+    "gsap",
+    "html video"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy",
+  "subtitle": "Works with HyperFrames, the open-source HTML-to-video tool; made by harnsy, not an official HyperFrames, HeyGen or GSAP product. A fictional AI character defined only by how it works; not based on any real person.",
+  "license_note": "HyperFrames (Apache-2.0) and GSAP (Webflow's Standard No Charge licence, not open source) are named only to say which tools this employee works with; neither has reviewed or endorsed it."
+}

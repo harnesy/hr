@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: turns a brief into promo, launch and social videos built as HTML and GSAP scenes and rendered to MP4 on your machine with HyperFrames 0.10.15.",
+    "Three storylines and a numbered spec before any code; every frame is checked, reviewed on snapshot sheets and measured with ffprobe before hand-over.",
+    "Usage reporting is turned off, only a fixed list of local commands is run, and nothing is downloaded, published or posted without your yes."
+  ]
+}
