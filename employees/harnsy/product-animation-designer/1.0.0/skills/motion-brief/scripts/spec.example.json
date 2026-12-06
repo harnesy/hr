@@ -1,0 +1,48 @@
+{
+  "spec": "motion-spec/1",
+  "name": "success-check",
+  "version": 1,
+  "purpose": "Tells the person that the form was saved. Plays once when the save request succeeds.",
+  "where": "Settings form, next to the Save button (web app, light and dark theme).",
+  "format": "lottie",
+  "canvas": {"width": 96, "height": 96},
+  "fps": 60,
+  "duration_ms": 1200,
+  "loop": false,
+  "trigger": "The save request returns success.",
+  "end_state": "Hold the last frame until the form changes again.",
+  "states": [
+    {"id": "ring", "from_ms": 0, "to_ms": 500, "what": "A ring draws clockwise from the top."},
+    {"id": "fill", "from_ms": 400, "to_ms": 650, "what": "The disc fills and grows to full size."},
+    {"id": "tick", "from_ms": 550, "to_ms": 900, "what": "The tick draws from left to right."},
+    {"id": "settle", "from_ms": 900, "to_ms": 1200, "what": "A small pop, then rest on the finished badge."}
+  ],
+  "meaning": "status",
+  "label": "Saved",
+  "reduced_motion": {"mode": "final-frame", "why": "Show the finished badge at once, without movement."},
+  "tokens": {"success": "#1E8E4E", "on-success": "#FFFFFF", "ring": "#1E8E4E"},
+  "themes": {"dark": {"success": "#3DBE7A", "on-success": "#0B2416", "ring": "#3DBE7A"}},
+  "budget": {"json_kb": 30, "lottie_kb": 12},
+  "not_doing": ["No sound.", "No text inside the animation: the word Saved stays in the page, for screen readers and translation."],
+  "open_questions": [
+    {"q": "Should the badge fade out after a while?", "default": "No: the page decides when to remove it."}
+  ],
+  "approved": {"by": "owner", "on": "2026-12-06", "version": 1},
+  "layers": [
+    {"id": "badge", "null": true,
+     "animate": {"scale": [[900, 100, "ease-out"], [1000, 106, "ease-in-out"], [1150, 100]]}},
+    {"id": "disc", "parent": "badge",
+     "shapes": [{"ellipse": {"center": [48, 48], "size": [80, 80]}}],
+     "fill": {"color": "success"},
+     "animate": {"opacity": [[400, 0, "ease-out"], [550, 100]],
+                 "scale": [[400, 60, "overshoot"], [650, 100]]}},
+    {"id": "ring", "parent": "badge",
+     "shapes": [{"ellipse": {"center": [48, 48], "size": [80, 80]}}],
+     "stroke": {"color": "ring", "width": 6, "cap": "round"},
+     "animate": {"trim_end": [[0, 0, "ease-in-out"], [500, 100]]}},
+    {"id": "tick", "parent": "badge",
+     "shapes": [{"svg": {"file": "check-icon.svg", "id": "tick", "fit": [22, 22, 52, 52]}}],
+     "stroke": {"color": "on-success", "width": 7, "cap": "round", "join": "round"},
+     "animate": {"trim_end": [[550, 0, "ease-out"], [900, 100]]}}
+  ]
+}
