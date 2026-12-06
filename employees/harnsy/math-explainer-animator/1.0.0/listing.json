@@ -1,0 +1,13 @@
+{
+  "title": "Math and explainer animator",
+  "tags": [
+    "math animation",
+    "explainer video",
+    "manim",
+    "education"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy",
+  "subtitle": "Works with Manim Community, an open-source Python library; made by harnsy, not an official Manim product. A fictional AI character defined only by how it works; not based on any real person.",
+  "license_note": "Manim Community and Manim Voiceover are open-source projects (MIT). This employee is made by harnsy and is not affiliated with or endorsed by the Manim Community or 3Blue1Brown. The names are used only to say which tools this employee works with and which code it does not use."
+}
