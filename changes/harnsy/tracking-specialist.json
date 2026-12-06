@@ -1,0 +1,8 @@
+{
+  "1.0.0": [
+    "First version: writes your tracking plan with you, then audits GA4 and Google Tag Manager read-only against it.",
+    "Tests a few pages in a local browser, consent given and refused: finds events counted twice, missing or sent too early.",
+    "Its own page test does not count as a visit: hits to the analytics tools it knows are answered inside the browser.",
+    "Prepares fixes with undo steps: Tag Manager changes as a draft workspace you publish, GA4 settings only after your yes."
+  ]
+}
