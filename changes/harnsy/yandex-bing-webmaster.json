@@ -1,0 +1,8 @@
+{
+  "1.0.0": [
+    "First version: a weekly Yandex Webmaster report and a monthly Bing Webmaster report, read-only: what left search and why, site problems, queries and positions.",
+    "Search periods end at the last day each engine has counted, so a late report never reads as a drop.",
+    "Sorts pages out of search by the engine's own reason into lists for the people who fix them, including Yandex's low-value pages.",
+    "Prepares IndexNow notices and Yandex recrawl requests within the quota; nothing is sent without your yes, and unchanged pages are never resent."
+  ]
+}
