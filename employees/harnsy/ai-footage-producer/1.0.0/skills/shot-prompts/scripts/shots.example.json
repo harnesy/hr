@@ -1,0 +1,57 @@
+{
+  "project": "rainy-morning",
+  "brief": "12-second calm b-roll opener for a made-up reading app's blog video: a rainy morning, tea, a paper boat. No people, no text, no brands.",
+  "aspect": "16:9",
+  "fps": 24,
+  "ai_label": "Contains AI-generated footage",
+  "does_not_show": [
+    "real or identifiable people, faces or voices",
+    "brand names or logos, real products or packaging",
+    "copyrighted characters or artworks",
+    "readable text"
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "purpose": "opening: sets the calm mood",
+      "provider": "runway",
+      "model": "gen4.5",
+      "mode": "text",
+      "seconds": 4,
+      "ratio": "1280:720",
+      "takes": 2,
+      "prompt": "Continuous single shot, close-up of a plain white ceramic cup of tea on a wooden windowsill at dawn, thin steam rising, soft blue light from a rainy window behind, raindrops running down the glass, slow push-in, shallow focus, warm and calm. No people, no text, no logos.",
+      "does_not_show": ["hands or people", "labels or text on the cup"]
+    },
+    {
+      "id": "s2",
+      "purpose": "middle: movement, from the owner's own sketch",
+      "provider": "runway",
+      "model": "veo3.1_fast",
+      "mode": "image",
+      "seconds": 4,
+      "ratio": "1280:720",
+      "audio": false,
+      "takes": 2,
+      "prompt": "The paper boat from the first frame drifts slowly across a rain puddle on a stone path, ripples spreading from falling drops, camera stays low and still, overcast soft light, gentle and quiet.",
+      "negative": "people, feet, text, logos, cars",
+      "references": [
+        {"path": "refs/paper-boat.jpg", "role": "first", "owner": "the hirer", "rights": "made by the hirer's team for this video"}
+      ],
+      "does_not_show": ["shoes or feet", "street signs"]
+    },
+    {
+      "id": "s3",
+      "purpose": "closing: wide calm frame for the title the editor adds",
+      "provider": "gemini",
+      "model": "gemini-omni-1.2-flash",
+      "mode": "text",
+      "seconds": 4,
+      "aspect": "16:9",
+      "resolution": "720p",
+      "takes": 1,
+      "prompt": "In a single continuous shot with no scene cuts: a wide view of a quiet garden in light rain at dawn, an empty wooden bench, leaves moving slightly, mist in the background, slow sideways camera drift. Sound design: soft rain only. No dialogue, no music, no people, no text.",
+      "does_not_show": ["people", "buildings with signs"]
+    }
+  ]
+}
