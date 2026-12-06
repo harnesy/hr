@@ -1,0 +1,8 @@
+{
+  "1.0.0": [
+    "First version: checks Google Search Console every day, read-only, and reports only what changed in sitemaps and search clicks.",
+    "With a key file from you, also tracks which pages are indexed; the harnsy key alone does not reach per-page index states.",
+    "With that key file, watches new pages against a deadline and explains each one Google has not indexed, with who fixes it.",
+    "Prepares a short «Request indexing» list and a checked sitemap submit for you; nothing is sent to Google without your yes."
+  ]
+}
