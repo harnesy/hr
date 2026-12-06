@@ -1,9 +1,10 @@
 {
   "name": "Web analytics and search",
   "name_ru": "Веб-аналитика и поиск",
-  "summary": "Employees who watch how people find and use your site: traffic and search reports, and the technical fixes that get your pages found.",
+  "summary": "Employees who watch how people find and use your site: traffic and search reports, daily checks of what Google indexed, and the technical fixes that get pages found.",
   "members": [
     "harnsy/web-analytics-analyst",
+    "harnsy/search-console-monitor",
     "harnsy/seo-technical"
   ]
 }
