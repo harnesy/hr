@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: turns a formula, a graph or an algorithm into a short explainer video in Manim Community code, from an approved plan to a rendered MP4.",
+    "Every formula, number and algorithm step is checked in Python before it is drawn and again on the finished code and stills.",
+    "Narration uses your recorded voice or an offline engine; a cloud voice only with your yes and key. Nothing is published or uploaded."
+  ]
+}
