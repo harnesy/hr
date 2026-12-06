@@ -1,0 +1,14 @@
+{
+  "title": "Code animation designer",
+  "tags": [
+    "explainer video",
+    "code animation",
+    "algorithm visualization",
+    "revideo",
+    "typescript"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy",
+  "subtitle": "Works with Revideo and the Motion Canvas scene API, open-source TypeScript animation libraries; made by harnsy, not an official Revideo or Motion Canvas product. A fictional AI character defined only by how it works; not based on any real person.",
+  "license_note": "Revideo and Motion Canvas (both MIT) are named only to say which tools this employee works with; neither project has reviewed or endorsed it. Texts CC BY 4.0, skill scripts MIT."
+}
