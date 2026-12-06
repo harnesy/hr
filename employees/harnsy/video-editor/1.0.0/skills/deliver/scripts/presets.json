@@ -1,0 +1,45 @@
+{
+  "note": "Working defaults, not platform promises. The vertical-9x16 safe area follows the cited social-video notes; the safe areas of square-1x1, feed-4x5, landscape-16x9 and web-16x9-720 are our own default, not from a platform. Platforms change their limits and overlays: read the platform's current spec page before delivery and override any value in the job file.",
+  "presets": {
+    "vertical-9x16": {
+      "label": "Vertical 9:16 (short-form feeds such as Reels, Shorts, TikTok-style apps)",
+      "width": 1080, "height": 1920, "fps": 30, "fit": "crop",
+      "safe": {"top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06},
+      "loudness": {"target": -14, "tp": -1.5},
+      "video": {"crf": 21, "profile": "high", "level": "4.1", "maxrate": "8M"},
+      "audio": {"rate": 48000, "bitrate": "192k"}
+    },
+    "square-1x1": {
+      "label": "Square 1:1 (feeds)",
+      "width": 1080, "height": 1080, "fps": 30, "fit": "crop",
+      "safe": {"top": 0.06, "bottom": 0.10, "left": 0.06, "right": 0.06},
+      "loudness": {"target": -14, "tp": -1.5},
+      "video": {"crf": 21, "profile": "high", "level": "4.1", "maxrate": "8M"},
+      "audio": {"rate": 48000, "bitrate": "192k"}
+    },
+    "feed-4x5": {
+      "label": "Portrait 4:5 (feeds)",
+      "width": 1080, "height": 1350, "fps": 30, "fit": "crop",
+      "safe": {"top": 0.06, "bottom": 0.12, "left": 0.06, "right": 0.06},
+      "loudness": {"target": -14, "tp": -1.5},
+      "video": {"crf": 21, "profile": "high", "level": "4.1", "maxrate": "8M"},
+      "audio": {"rate": 48000, "bitrate": "192k"}
+    },
+    "landscape-16x9": {
+      "label": "Landscape 16:9 1080p (YouTube-style players)",
+      "width": 1920, "height": 1080, "fps": 30, "fit": "pad",
+      "safe": {"top": 0.05, "bottom": 0.08, "left": 0.05, "right": 0.05},
+      "loudness": {"target": -14, "tp": -1.0},
+      "video": {"crf": 18, "profile": "high", "level": "4.2", "maxrate": "16M"},
+      "audio": {"rate": 48000, "bitrate": "256k"}
+    },
+    "web-16x9-720": {
+      "label": "Landscape 16:9 720p for a page embed",
+      "width": 1280, "height": 720, "fps": 30, "fit": "pad",
+      "safe": {"top": 0.05, "bottom": 0.08, "left": 0.05, "right": 0.05},
+      "loudness": {"target": -16, "tp": -1.0},
+      "video": {"crf": 24, "profile": "high", "level": "4.0", "maxrate": "4M"},
+      "audio": {"rate": 48000, "bitrate": "128k"}
+    }
+  }
+}
