@@ -1,0 +1,49 @@
+{
+  "schema": "shot/v1",
+  "id": "puck-turntable",
+  "title": "Seamless product turntable for a shop page, 5 seconds, loops",
+  "version": 1,
+  "approved": {"by": "", "date": ""},
+  "format": {"width": 1080, "height": 1080, "fps": 30, "duration": 5.0, "seed": 11},
+  "look": {
+    "background": "#e9e6e1",
+    "floor": {"color": "#e9e6e1", "y": 0.0, "shadow": true},
+    "tone_mapping": "neutral",
+    "exposure": 1.0
+  },
+  "subject": {
+    "kind": "primitives",
+    "parts": [
+      {"shape": "cylinder", "size": [1.6, 0.5, 1.6], "position": [0, 0.25, 0], "material": "shell"},
+      {"shape": "torus", "size": [1.62, 0.08, 1], "position": [0, 0.5, 0], "rotation": [90, 0, 0], "material": "trim"},
+      {"shape": "cylinder", "size": [1.3, 0.04, 1.3], "position": [0, 0.52, 0], "material": "grille"},
+      {"shape": "sphere", "size": [0.22, 0.22, 0.22], "position": [0.45, 0.56, 0.45], "material": "trim"}
+    ]
+  },
+  "materials": {
+    "shell": {"color": "#3c5a4a", "metalness": 0.0, "roughness": 0.55},
+    "trim": {"color": "#d8b07a", "metalness": 1.0, "roughness": 0.25},
+    "grille": {"color": "#1f2224", "metalness": 0.1, "roughness": 0.8}
+  },
+  "environment": {"kind": "room", "intensity": 0.8},
+  "lights": [
+    {"id": "key", "type": "directional", "color": "#ffffff", "intensity": 2.0, "position": [2.5, 5, 3], "shadow": true}
+  ],
+  "camera": {
+    "fov": 30,
+    "keys": [{"t": 0.0, "position": [0, 2.6, 5.2], "target": [0, 0.3, 0]}]
+  },
+  "motion": {
+    "keys": [
+      {"t": 0.0, "rotation": [0, 0, 0]},
+      {"t": 5.0, "rotation": [0, 360, 0]}
+    ]
+  },
+  "assets": [],
+  "does_not_promise": [
+    "A made-up product built from simple shapes: no real device, no real brand.",
+    "No sound, no text."
+  ],
+  "poster": {"t": 0.0, "why": "the front faces the camera"},
+  "notes": "Linear rotation to 360 at t = duration: the last frame stops one step short of the first, so the loop has no repeated frame."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "3D motion designer",
+  "tags": [
+    "3d animation",
+    "logo reveal",
+    "product video",
+    "three.js",
+    "blender"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy"
+}

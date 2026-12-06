@@ -1,0 +1,64 @@
+{
+  "schema": "shot/v1",
+  "id": "mark-reveal",
+  "title": "Logo reveal for the hero of a landing page, 6 seconds",
+  "version": 1,
+  "approved": {"by": "", "date": "", "note": "fill in after the owner's OK; plan.py --require-approval refuses an empty one"},
+  "format": {"width": 1280, "height": 720, "fps": 30, "duration": 6.0, "seed": 7},
+  "look": {
+    "background": "#0d1016",
+    "floor": {"color": "#1a1f28", "y": -1.45, "shadow": true},
+    "tone_mapping": "aces",
+    "exposure": 1.0
+  },
+  "subject": {
+    "kind": "svg",
+    "file": "assets/mark.svg",
+    "depth": 0.22,
+    "bevel": 0.025,
+    "size": 2.6,
+    "material": "satin-metal",
+    "materials_by_fill": {"#e07a3f": "accent"}
+  },
+  "materials": {
+    "satin-metal": {"color": "#c9ced6", "metalness": 1.0, "roughness": 0.3},
+    "accent": {"color": "#e07a3f", "metalness": 0.2, "roughness": 0.35}
+  },
+  "environment": {"kind": "room", "intensity": 0.55},
+  "lights": [
+    {"id": "key", "type": "directional", "color": "#ffffff", "intensity": 2.4, "position": [3, 4, 5], "shadow": true},
+    {"id": "rim", "type": "directional", "color": "#9fb8ff", "intensity": 1.6, "position": [-4, 2, -3]},
+    {"id": "sweep", "type": "point", "color": "#ffe2c4", "intensity": 40, "distance": 12,
+     "keys": [
+       {"t": 0.0, "position": [-5, 1.2, 2.5]},
+       {"t": 2.6, "position": [-5, 1.2, 2.5]},
+       {"t": 4.6, "position": [5, 1.2, 2.5], "ease": "inOutSine"}
+     ]}
+  ],
+  "camera": {
+    "fov": 30,
+    "keys": [
+      {"t": 0.0, "position": [0.0, 1.1, 12.0], "target": [0, -0.1, 0]},
+      {"t": 3.2, "position": [0.6, 0.8, 8.5], "target": [0, -0.1, 0], "ease": "outCubic"},
+      {"t": 6.0, "position": [0.2, 0.7, 8.0], "target": [0, -0.1, 0], "ease": "inOutSine"}
+    ]
+  },
+  "motion": {
+    "keys": [
+      {"t": 0.0, "position": [0, -0.2, 0], "rotation": [0, -110, 0], "scale": 0.4, "opacity": 0},
+      {"t": 0.8, "opacity": 1, "ease": "outQuad"},
+      {"t": 3.0, "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1.0, "ease": "outCubic"},
+      {"t": 6.0, "rotation": [0, 6, 0], "ease": "inOutSine"}
+    ]
+  },
+  "assets": [
+    {"file": "assets/mark.svg", "licence": "own work of the hirer, supplied for this video", "source": "the hirer, by message"}
+  ],
+  "does_not_promise": [
+    "No text or tagline in the video: words are added later by the page, or in a new version with a licensed font.",
+    "No sound.",
+    "Colours are matched by eye to the supplied SVG, not to a print colour standard."
+  ],
+  "poster": {"t": 5.0, "why": "the mark is still, faces the camera, the light sweep has passed"},
+  "notes": "Coordinates are metres, Y up, the camera looks down -Z; rotations in degrees, applied X then Y then Z."
+}
