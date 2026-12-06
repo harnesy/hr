@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: plans UI and icon animations in a motion spec you approve, then builds them as small Lottie files in code from your SVG and colour tokens.",
+    "Renders every frame in a local browser, checks size, loops, end states and themes, and shows you a contact sheet and a preview video.",
+    "Wires Rive files your designer supplies into web and React apps, and hands over player code that respects reduced motion."
+  ]
+}
