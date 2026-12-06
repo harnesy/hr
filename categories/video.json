@@ -9,6 +9,7 @@
     "harnsy/math-explainer-animator",
     "harnsy/ai-footage-producer",
     "harnsy/video-editor",
-    "harnsy/motion-designer-3d"
+    "harnsy/motion-designer-3d",
+    "harnsy/code-animation-designer"
   ]
 }
