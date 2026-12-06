@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: 3D logo reveals, product turntables and short 3D scenes from your own SVG or glTF file, planned in a shot file you approve.",
+    "Renders with Three.js or React Three Fiber, the same frames every time and nothing fetched during a render; Blender when a shot needs it.",
+    "Delivers MP4 and WebM within size targets set in advance, with a poster, a contact sheet and a report of every file."
+  ]
+}
