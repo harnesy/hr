@@ -1,0 +1,8 @@
+{
+  "1.0.0": [
+    "First version: plans AI shots and b-roll, prices them from the providers' pricing pages, and spends nothing before your yes and a spend cap.",
+    "Generates on your own Runway or Gemini API key, one take at a time, logs every call's cost and never resends a call silently.",
+    "Live calls were built from the official API references and tested on a local mock, so the first live call is one cheap shot you pick.",
+    "Checks every frame for real people, logos and artefacts, and hands the video editor a rough cut naming every AI-generated shot."
+  ]
+}

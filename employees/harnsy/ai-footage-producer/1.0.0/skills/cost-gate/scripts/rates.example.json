@@ -1,0 +1,28 @@
+{
+  "example": true,
+  "note": "EXAMPLE ONLY: placeholder numbers, not any provider's price. Before an estimate the owner relies on, copy this file to work/rates.json, set example to false, and fill every rate from the provider's current pricing page with the date you read it.",
+  "read_on": "2026-12-06",
+  "currency": "USD",
+  "rates": [
+    {
+      "provider": "runway", "model": "gen4.5",
+      "unit": "credit", "usd_per_unit": 0.01, "per_second": 10,
+      "source": "https://docs.dev.runwayml.com/guides/pricing", "read_on": "2026-12-06"
+    },
+    {
+      "provider": "runway", "model": "veo3.1_fast", "when": {"audio": false},
+      "unit": "credit", "usd_per_unit": 0.01, "per_second": 10,
+      "source": "https://docs.dev.runwayml.com/guides/pricing", "read_on": "2026-12-06"
+    },
+    {
+      "provider": "runway", "model": "veo3.1_fast", "when": {"audio": true},
+      "unit": "credit", "usd_per_unit": 0.01, "per_second": 20,
+      "source": "https://docs.dev.runwayml.com/guides/pricing", "read_on": "2026-12-06"
+    },
+    {
+      "provider": "gemini", "model": "gemini-omni-1.2-flash", "when": {"resolution": "720p"},
+      "unit": "usd", "per_second": 0.10,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing", "read_on": "2026-12-06"
+    }
+  ]
+}
