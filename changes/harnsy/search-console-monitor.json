@@ -1,4 +1,9 @@
 {
+  "1.1.0": [
+    "From harnsy 0.12 the harnsy key alone also tracks which pages are indexed: no key file needed for that.",
+    "On an older harnsy, a key file from you still covers per-page index states; the snapshot names which route it used.",
+    "The access check now also shows whether per-page index states are readable."
+  ],
   "1.0.0": [
     "First version: checks Google Search Console every day, read-only, and reports only what changed in sitemaps and search clicks.",
     "With a key file from you, also tracks which pages are indexed; the harnsy key alone does not reach per-page index states.",
