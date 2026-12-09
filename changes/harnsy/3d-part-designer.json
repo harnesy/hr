@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version: turns a description, sizes or a sketch into a checked 3D part for printing or CNC, modelled as a short parametric Sculta 0.4.6 script.",
+    "Every part is checked for the named printer or machine and material, then checked again with independent tools; fails are fixed in the model.",
+    "Hands over a drawing with the critical sizes, STL, 3MF and STEP files, the script and a checks report; nothing is printed, ordered or uploaded."
+  ]
+}
