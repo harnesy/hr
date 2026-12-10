@@ -1,4 +1,7 @@
 {
+  "1.1.1": [
+    "Names its new neighbours: the Yandex and Bing webmaster specialist, and the tracking and tag manager specialist when clicks and visits disagree."
+  ],
   "1.1.0": [
     "From harnsy 0.12 the harnsy key alone also tracks which pages are indexed: no key file needed for that.",
     "On an older harnsy, a key file from you still covers per-page index states; the snapshot names which route it used.",
