@@ -1,4 +1,8 @@
 {
+  "1.0.1": [
+    "Search Console days are now counted in Pacific time, as Google counts them, so the last final search day is right in every time zone.",
+    "Names its new neighbours: the Yandex and Bing webmaster specialist, and the tracking and tag manager specialist for events counted twice or not at all."
+  ],
   "1.0.0": [
     "First version: a weekly or daily traffic report from GA4 and Search Console, with what moved, the likely why and honest data caveats.",
     "Reads only; any account change is prepared for the owner's yes. Plausible, Umami, Yandex Metrica and CSV exports plug in the same way."
