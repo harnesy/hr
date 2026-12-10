@@ -1,4 +1,11 @@
 {
+  "1.8.0": [
+    "Follows Buggregator 2.21.0 and uses Docker tag 2.21.0.",
+    "Reads request traces and one log stream (Monolog, Sentry, OpenTelemetry) over MCP, filtered by level, service, trace or words.",
+    "Knows the 2.21.0 change: a trace row's status is now the whole trace, the root's own status is root_status; tells you if a script reads it.",
+    "Offers read-only MCP when your agent should only look, not delete or change anything.",
+    "Changes SMTP mock rules only on your OK, and knows mock rules that match on request headers and JSON body fields."
+  ],
   "1.7.0": [
     "Follows Buggregator 2.14.0 and uses Docker tag 2.14.0.",
     "Connects OpenTelemetry traces and logs over HTTP, broadcast events, cron check-ins, CSP reports and queue jobs, each with a test event.",
