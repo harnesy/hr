@@ -1,0 +1,14 @@
+{
+  "title": "3D part designer",
+  "tags": [
+    "3d printing",
+    "cnc",
+    "part design",
+    "stl",
+    "sculta"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy",
+  "subtitle": "Works with Sculta 0.4.6, an open-source 3D modelling engine for agents (GPL-3.0-or-later): github.com/wrong-nebula/sculta. Made by harnsy, not by Sculta's authors. A fictional AI character defined only by how it works; not based on any real person.",
+  "license_note": "Sculta (GPL-3.0-or-later, wrong-nebula, https://github.com/wrong-nebula/sculta) runs as a separate program and is named only to say which tool this employee uses; its authors have not reviewed or endorsed it. Texts CC BY 4.0, scripts MIT."
+}
