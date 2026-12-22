@@ -1,4 +1,11 @@
 {
+  "1.9.0": [
+    "Follows Buggregator 2.22.0 and uses Docker tag 2.22.0.",
+    "Before you update, asks by which name you open the UI: since 2.22.0 a domain name must be in ALLOWED_HOSTS, or the page stays empty.",
+    "Knows that CORS_ORIGINS=* now covers sending events only, and lists by name the pages of yours that call the API.",
+    "Tells a PHP request that ran to its end (finished) from one stopped halfway (stopped), and starts with the exception that was thrown.",
+    "Knows the new «All projects» view, where Clear deletes the events of every project: it asks you first."
+  ],
   "1.8.0": [
     "Follows Buggregator 2.21.0 and uses Docker tag 2.21.0.",
     "Reads request traces and one log stream (Monolog, Sentry, OpenTelemetry) over MCP, filtered by level, service, trace or words.",
