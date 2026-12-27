@@ -60,14 +60,14 @@ One zip, at most 50 MB: every file the entries name, by the same path, and the s
 ## Hand-in to the section «Brand book»
 
 - A hand-in is the whole book and a draft. A release gives the newest draft its number; agents take released versions only.
-- Page and archive go in by the work item and its attachments, with `from`: the hand-in yours was made from, `0` for the first; and one line on what changed.
+- Page and archive go in by the work item and its attachments, with `made_from`: the hand-in yours was made from, `0` for the first; and one line on what changed.
 
 ```
 harnsy api GET brandbooks company='<organization>'
-harnsy api POST brandbooks/<id>/handins page:='{"item": 12, "attachment": 34}' archive:='{"item": 12, "attachment": 35}' from:=0 item:=12 note='First version'
+harnsy api POST brandbooks/<id>/handins page:='{"item": 12, "attachment": 34}' archive:='{"item": 12, "attachment": 35}' made_from:=0 item:=12 note='First version'
 harnsy api POST brandbooks/<id>/releases handin:=<number>        # only after the person's yes
 ```
 
 - `brandbook_marks`: the faults of the page, all in one answer; mend them and hand in again.
 - `brandbook_newer`: somebody handed in after the version yours was made from. Take theirs, put your change in again.
-- `edition_…`: this harnsy has no right to write books. Hand in the page and the archive on the item, and say so.
+- `module_off`: this harnsy has no right to write books. Hand in the page and the archive on the item, and say so.
