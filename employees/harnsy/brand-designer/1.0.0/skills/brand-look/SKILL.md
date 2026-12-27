@@ -1,0 +1,50 @@
+---
+name: brand-look
+description: Look at brand pages and pictures as a person will see them, on real screenshots at phone and desktop widths, light and dark, and find what is wrong first - words over a drawing, too little contrast, sideways scroll, cut words, network loads. Also counts what a site uses (colours, fonts, elements). Use before every ask, every hand-in and after every change of a brand book.
+---
+
+# Look before the person does
+
+A drawing is right when you have seen it, not when the code is right. Every picture, sheet and page goes through this skill before anyone else sees it.
+
+## The machine first
+
+```
+node scripts/look.mjs out/brandbook.html look --sheet 5
+```
+
+It opens the page at 390, 1024, 1280, 1440 and 1920 px in both themes, prints what it finds and saves pictures; `look/sheet.png` holds them all in small. Exit 0: it found nothing. Exit 1: something to fix.
+
+| It says | It means |
+|---|---|
+| `scrolls sideways` | something is wider than the window; the element is named |
+| `words cut off` | text is hidden by its own box |
+| `contrast` | text under 4.5:1 (large text under 3:1) on a plain ground |
+| `words on a drawing` | a line of text has a drawing running through it, or stands on a colour too near its own |
+| `loads from outside` | the page is not whole; in harnsy it would come without that piece |
+| `error on the page` | its script fails |
+
+Examples that are wrong on purpose get the attribute `data-wrong` and are left out.
+
+More: `--part buttons` one element alone in its page; `--full` the whole page in pieces; `--max 0` real size; `--vision deuteranopia` (also `protanopia`, `tritanopia`, `achromatopsia`) for charts and states; `--inventory` counts what a page uses. A long book: run two or three widths side by side, not more, a browser is heavy.
+
+It needs node 22 and a Chromium-family browser on the machine. Neither there? Use the browser tool you have, take the same widths and themes, and check the table by eye. Never install a browser without the person's yes.
+
+## Then your own eyes
+
+Open the pictures with your program's way of reading images. Scale large ones to about 800 px on the long side for the first look; go to the real size where the detail matters. Look at the sheet, then at each piece alone:
+
+1. **Small size at small size.** A 16 px mark at 16 px, a 300 px card at 300 px.
+2. **The logo in a frame** sits in the middle for the eye: centre the body of the letters; tails that hang below the line do not count. Write the offset as a number.
+3. **The first screen** at 1024 and 1280, not only at 1440: that is where words meet the drawing.
+4. **One hand.** Put three pieces from different sections side by side. Same line, corner, colours? One lead per picture?
+5. **Not read as something else.** Turn it, look from afar: a butterfly, a flag, a letter, another brand?
+6. **Alike.** Ten cards with one drawing are dull: other seeds, other crops.
+7. **Dark theme** is its own design: no dark logo on a dark ground, no shadows doing the work of borders.
+8. **Dull.** Hide the logo again. Is it still theirs?
+
+Fix, build, look again. Only then ask or hand in.
+
+## Say what was not seen
+
+Chromium at a set width is not a phone, and a screen is not paper. Keep the list `NOT-CHECKED.md` true: other browsers, a real phone, print, a projector, mail programs, an image generator nobody ran. It goes into the book's last section and into the hand-over.

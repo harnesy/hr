@@ -1,0 +1,39 @@
+/* The page round the elements. Change it with the brand; keep a free place for words and no sideways scroll at 390 px. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--brand-bg); color: var(--brand-text); font: 400 17px/1.6 var(--brand-font); }
+.bb-nav { position: fixed; inset: 0 auto 0 0; width: 232px; padding: 28px 20px; overflow: auto; border-right: 1px solid var(--brand-line); background: var(--brand-bg); font-size: 15px; }
+.bb-nav ol { margin: 20px 0; padding: 0; list-style: none; }
+.bb-nav a { display: block; padding: 7px 0; color: var(--brand-text-2); text-decoration: none; }
+.bb-nav a:hover, .bb-nav a[aria-current] { color: var(--brand-text); text-decoration: underline; text-underline-offset: 4px; }
+.bb-theme { min-height: 40px; padding: 0 12px; border: 1px solid var(--brand-line-strong); border-radius: var(--brand-radius); background: none; color: inherit; font: inherit; }
+.bb-main { margin-left: 232px; }
+.bb-cover, .bb-section { padding: 72px clamp(20px, 5vw, 72px); }
+.bb-section { border-top: 1px solid var(--brand-line); }
+.bb-main h1 { margin: 0; max-width: 16ch; font: 700 clamp(36px, 5vw, 64px)/1.08 var(--brand-font-head); }
+.bb-main h2 { margin: 0 0 24px; font: 700 clamp(28px, 3.4vw, 42px)/1.15 var(--brand-font-head); }
+.bb-main h3 { margin: 48px 0 12px; font: 700 21px/1.3 var(--brand-font-head); }
+.bb-main p, .bb-main li { max-width: 68ch; }
+.bb-part { margin: 0 0 40px; }
+.bb-part > h3 { margin-top: 0; }
+.bb-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.bb-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.bb-both { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.bb-both > * { min-width: 0; padding: 20px; border: 1px solid var(--brand-line); border-radius: var(--brand-radius-card); background: var(--brand-bg); color: var(--brand-text); display: grid; gap: 14px; align-content: start; }
+.bb-ground { display: grid; place-items: center; min-height: 170px; padding: 28px; border: 1px solid var(--brand-line); border-radius: var(--brand-radius-card); overflow: hidden; }
+.bb-ground svg, .bb-ground img, .bb-shot svg, .bb-shot img { max-width: 100%; height: auto; display: block; }
+.bb-main figure { margin: 0; } .bb-main figcaption { margin-top: 8px; font-size: 15px; color: var(--brand-text-2); }
+.bb-swatch { padding: 0; border: 1px solid var(--brand-line); border-radius: var(--brand-radius); background: var(--brand-surface); color: var(--brand-text); font: 400 14px/1.4 var(--brand-font-mono); text-align: left; overflow: hidden; cursor: copy; }
+.bb-swatch i { display: block; height: 64px; } .bb-swatch span { display: block; padding: 8px 10px; overflow-wrap: anywhere; }
+.bb-wide { overflow-x: auto; }
+.bb-main table:not(.b-table) { border-collapse: collapse; font-size: 16px; } .bb-main table:not(.b-table) :is(th, td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--brand-line); text-align: left; vertical-align: top; }
+.bb-said { position: fixed; right: 20px; bottom: 20px; margin: 0; padding: 10px 16px; border-radius: var(--brand-radius); background: var(--brand-text); color: var(--brand-bg); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.bb-said.is-on { opacity: 1; }
+@media (max-width: 1023px) {
+  .bb-nav { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--brand-line); }
+  .bb-nav ol { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .bb-main { margin-left: 0; }
+  .bb-cover, .bb-section { padding-block: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bb-said { transition: none; } }
+@media print { .bb-nav, .bb-said { display: none; } .bb-main { margin: 0; } .bb-part { break-inside: avoid; } }

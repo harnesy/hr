@@ -1,0 +1,12 @@
+{
+  "title": "Brand designer",
+  "tags": [
+    "brand book",
+    "brand identity",
+    "design tokens",
+    "templates",
+    "patterns"
+  ],
+  "harnsy": ">=0.11.0",
+  "publisher_name": "harnsy"
+}
