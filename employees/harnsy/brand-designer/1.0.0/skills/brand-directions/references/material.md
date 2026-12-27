@@ -58,7 +58,7 @@ The generator gives a third of what you need. The drawings people remember are d
 ```
 node scripts/material.mjs work/brand/material work/brand/out
 node <brand-look>/scripts/look.mjs work/brand/out/material.html look --widths 390,1440 --themes light --full
-node <brand-look>/scripts/look.mjs work/brand/out/material.html cards --widths 760 --themes light --max 0 --part street --part doorplate   # the picture of each option
+node <brand-look>/scripts/look.mjs work/brand/out/material.html cards --widths 760 --themes light --max 0 --piece street --piece doorplate   # the picture of each option
 ```
 
 The script stops at: more than sixteen or more than five in a family, no recommended one or two of them, a drawing without a weak place, a place where a family cannot be seen, an empty table «what where», words not filled in. Then look yourself, at every drawing in every place, in both themes and in the customer's colour: press through the page once.
@@ -80,6 +80,6 @@ The recommended one is not always taken. Go with the pick; if something does not
 ## After the pick
 
 1. Write the table «what where» anew, with the picked ones only: every place of the study has a line, also the ones with «nothing».
-2. `material.mjs take` writes them as SVG files in the colours of `tokens.css`, light and dark, with `recipes.txt`: into `files/patterns/` of the book folder.
-3. The ones not picked go into the book as `variants`, with the person's words.
+2. `build.mjs new … --look` of brandbook-build makes the book folder with the variables and fonts of `tokens.css`; then `material.mjs take` writes the picked ones into its `files/patterns/` as SVG files, light and dark, with `recipes.txt`.
+3. The ones not picked go into the book as `variants`: a PNG of each in `files/variants/`, why, and the item.
 4. Now draw pages.

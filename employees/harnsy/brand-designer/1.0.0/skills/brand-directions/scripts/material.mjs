@@ -6,7 +6,7 @@
 //   node material.mjs take <folder> <out folder> <id> [<id> …]   the picked ones as plain SVG files in the brand's colours
 // The folder:
 //   material.json     what is shown: families, their items, the places, the study, what was thrown out, the words of the page
-//   tokens.css        the variables of the picked direction, the same file the book will have; its fonts lie in fonts/
+//   tokens.css        the variables of the picked direction; the book takes its look from here; its fonts lie in fonts/
 //   place-*.html      the real places. In them {{logo}} is the logo, and the holes for the drawings are
 //                     <i data-slot="ground|edge|mark" data-size="560x420" data-name="calendar"></i>
 //   drawings/         drawings by hand and the shapes for the generator
@@ -32,8 +32,8 @@ if (first === 'new') {
   const dir = more[0] ?? die('new: name a folder');
   if (fs.existsSync(dir) && fs.readdirSync(dir).length) die(`${dir} is not empty; nothing written`);
   fs.mkdirSync(path.join(dir, 'drawings'), { recursive: true });
-  for (const f of fs.readdirSync(ASSETS)) if (/^(place-.+\.html|material\.json)$/.test(f)) fs.copyFileSync(path.join(ASSETS, f), path.join(dir, f));
-  console.log(`${dir}: put tokens.css with its fonts/ there, the brand's own words into place-*.html, fill material.json, then: node material.mjs ${dir}`);
+  for (const f of fs.readdirSync(ASSETS)) if (/^(place-.+\.html|material\.json|tokens\.css)$/.test(f)) fs.copyFileSync(path.join(ASSETS, f), path.join(dir, f));
+  console.log(`${dir}: put the picked direction's colours and fonts into tokens.css (font files in fonts/), the brand's own words into place-*.html, fill material.json, then: node material.mjs ${dir}`);
   process.exit(0);
 }
 
@@ -125,6 +125,8 @@ if (taking) {
     return solve(v, theme, depth + 1);
   });
   fs.mkdirSync(out, { recursive: true });
+  // A file of its own needs its name of format and a size, or a page that shows it as a picture shows nothing.
+  const alone = (svg, [w, h]) => svg.replace(/^<svg\b([^>]*)>/i, (_, a) => `<svg${/\sxmlns=/.test(a) ? '' : ` xmlns="${NS}"`}${a}${/\swidth=/.test(a) ? '' : ` width="${w}" height="${h}"`}>`);
   const list = [];
   for (const id of ids) {
     const it = items.find((x) => x.id === id) ?? die(`${id}: no such item; there are ${items.map((x) => x.id).join(', ')}`);
@@ -133,7 +135,8 @@ if (taking) {
       const name = `${id}-${hole.slot === 'mark' ? hole.name || p.id : hole.size.join('x')}`;
       if (done.has(name)) continue;
       done.add(name);
-      for (const theme of ['light', 'dark']) fs.writeFileSync(path.join(out, `${name}-${theme}.svg`), `${solve(draw(it, hole), theme)}\n`);
+      const svg = draw(it, hole), whole = alone(svg, hole.slot === 'mark' ? box(svg, id).slice(2) : hole.size);
+      for (const theme of ['light', 'dark']) fs.writeFileSync(path.join(out, `${name}-${theme}.svg`), `${solve(whole, theme)}\n`);
     }
     list.push(`${id}: ${it.recipe ? `pattern.mjs ${it.recipe}` : `by hand: ${it.repeat ?? [...new Set([...Object.values(it.files ?? {}), it.file].filter(Boolean))].join(', ')}`}`);
     console.log(`${id}: ${done.size * 2} files`);
@@ -203,7 +206,7 @@ const near = (it) => {
   const what = slot === 'edge' ? one(edge, '100%', 'auto') : signs.map((h) => one(h, '64px', '64px')).join('') + signs.map((h) => one(h, '16px', '16px')).join('');
   return `<div class="m-near">${['light', 'dark'].map((t) => `<div class="m-place" data-theme="${t}">${what}</div>`).join('')}</div>`;
 };
-const card = (it) => `<article class="m-card" data-part="${esc(it.id)}"><header><b class="m-n">${it.n}</b><div><h3>${esc(it.title)}</h3><p>${esc(it.says)}</p></div>${it.recommended ? `<span class="m-chip">${esc(L.pick)}</span>` : ''}</header>
+const card = (it) => `<article class="m-card" data-piece="${esc(it.id)}"><header><b class="m-n">${it.n}</b><div><h3>${esc(it.title)}</h3><p>${esc(it.says)}</p></div>${it.recommended ? `<span class="m-chip">${esc(L.pick)}</span>` : ''}</header>
 ${near(it)}<div class="m-shots" data-n="${cards.length}">${cards.map((p) => frame(p, p.card, { [it.family.slot]: it })).join('')}</div>
 <p><b>${esc(L.good)}:</b> ${esc(it.for)}</p><p><b>${esc(L.weak)}:</b> ${esc(it.weak)}</p>${it.recommended ? `<p><b>${esc(L.pick)}:</b> ${esc(it.why)}</p>` : ''}</article>`;
 const shape = (p) => p.width > p.height * 1.3 ? 'm-fig-wide' : 'm-fig-tall';
@@ -211,12 +214,12 @@ const themes = ['light', 'dark', ...(client ? ['client'] : [])];
 const body = `<header class="m-top"><h1>${esc(doc.title)}</h1><p>${esc(doc.intro)}</p></header>
 ${(doc.accepted ?? []).length ? `<section><h2>${esc(L.accepted ?? 'Already settled')}</h2>${list(doc.accepted)}</section>` : ''}
 ${families.map((fam) => `<section id="${esc(fam.id)}"><h2>${esc(fam.title)}</h2><p>${esc(fam.text)}</p><div class="m-cards">${of(fam).map(card).join('\n')}</div></section>`).join('\n')}
-<section data-part="stage" id="stage"><h2>${esc(L.stage)}</h2><p>${esc(L.stageHint)}</p>
+<section data-piece="stage" id="stage"><h2>${esc(L.stage)}</h2><p>${esc(L.stageHint)}</p>
 <div class="m-bar">${families.map((fam) => `<div role="group" aria-label="${esc(fam.title)}">${of(fam).map((it) => `<button type="button" data-item="${esc(it.id)}" data-slot="${esc(fam.slot)}" aria-pressed="${it === start}">${it.n}. ${esc(it.title)}</button>`).join('')}</div>`).join('')}
 <div role="group">${themes.map((t, i) => `<button type="button" data-mode="${t}" aria-pressed="${!i}">${esc(L[t])}</button>`).join('')}</div></div>
 <div class="m-stage">${places.map((p) => `<figure class="${shape(p)}"><figcaption>${esc(p.title)}</figcaption>${frame(p, 'light', { [start.family.slot]: start }, ` data-place="${esc(p.id)}"`)}</figure>`).join('')}</div></section>
-<section data-part="together"><h2>${esc(L.set)}</h2><p>${esc(doc.together)}</p><div class="m-stage">${sets.map((set) => cards.map((p) => `<figure class="${shape(p)}">${frame(p, p.card, set)}</figure>`).join('')).join('')}</div></section>
-<section data-part="what-where"><h2>${esc(L.where)}</h2>${table([L.make, L.take, L.why], (doc.whatWhere ?? []).map((r) => r.map(cell)))}</section>
+<section data-piece="together"><h2>${esc(L.set)}</h2><p>${esc(doc.together)}</p><div class="m-stage">${sets.map((set) => cards.map((p) => `<figure class="${shape(p)}">${frame(p, p.card, set)}</figure>`).join('')).join('')}</div></section>
+<section data-piece="what-where"><h2>${esc(L.where)}</h2>${table([L.make, L.take, L.why], (doc.whatWhere ?? []).map((r) => r.map(cell)))}</section>
 <section class="m-two"><div><h2>${esc(L.same)}</h2>${list(doc.same ?? [])}</div><div><h2>${esc(L.rules)}</h2>${list(doc.rules ?? [])}</div></section>
 <section><h2>${esc(L.studied)}</h2>${table([L.who, L.how, L.took], (doc.studied ?? []).map((r) => [link(r), cell(r.how), cell(r.took)]))}</section>
 <section><h2>${esc(L.out)}</h2>${list((doc.thrownOut ?? []).map((r) => `${r.title}: ${r.why}`))}</section>

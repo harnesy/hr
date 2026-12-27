@@ -26,7 +26,7 @@ Export each as SVG (words as text, so that they can be changed) and as PNG at it
 node <brand-look>/scripts/look.mjs --export book/files/templates book/files/templates
 ```
 
-The PNG is drawn with the fonts in the book's `fonts/` and looks the same everywhere. The SVG does not carry its font: whoever changes its words installs the font from `fonts/` first, else another one is drawn. Say so in the book beside the templates. After each change of an SVG make its PNG again, and name both in the element's `files`.
+The PNG is drawn with the fonts of the book, `look.fonts` in `brandbook.json`, and looks the same everywhere: it goes into the element's `media`. The SVG does not carry its font: whoever changes its words installs the font from `files/fonts/` first, else another one is drawn. Say so in the `use` of the template. After each change of an SVG make its PNG again, and name both in `files`.
 
 A template is tried with the longest headline somebody will write, and in every language of the brand.
 

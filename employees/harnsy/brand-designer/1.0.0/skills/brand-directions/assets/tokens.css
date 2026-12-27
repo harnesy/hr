@@ -1,6 +1,7 @@
 /* The brand's variables. The --brand-… names are the same in every book, so any page can take any book.
-   Colours: the light theme in :root, the dark one below. Own variables of the brand stand beside them, never in their place.
-   Every value here is a grey placeholder: replace it by the picked direction. */
+   The light theme in :root, the dark one below. Own variables of the brand (--x-…) stand beside them, never in their place.
+   Every value here is a grey placeholder: replace it by the picked direction. A font: @font-face with url(fonts/…), its licence text beside it.
+   build.mjs new --look of the skill brandbook-build takes all of this into the book. */
 :root, [data-theme="light"] {
   --brand-bg: #ffffff;
   --brand-bg-soft: #f4f4f4;
@@ -28,6 +29,7 @@
   --brand-font-head: var(--brand-font);
   --brand-font-mono: ui-monospace, monospace;
   --brand-radius: 6px;
+  --brand-radius-button: 6px;
   --brand-radius-card: 10px;
   --brand-gap: 16px;
 }

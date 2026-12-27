@@ -1,7 +1,7 @@
 {
   "1.0.0": [
-    "First version: study, directions to pick, families of patterns and elements to pick, the whole brand book, then its next versions.",
-    "The book is one page with marked elements and an archive; it works with and without the brand book section of harnsy.",
-    "Its own tools: pattern generator, page to pick from, book builder and checker, version comparison, screenshots at five widths."
+    "First version: study, directions to pick, families of patterns and elements to pick, the brand book, then its changes element by element.",
+    "The book is data and elements in one zip; harnsy draws it. Without that section the same zip comes with a plain preview.",
+    "Its own tools: pattern generator, page to pick from, book builder and checker, comparison that writes one change, screenshots of every view."
   ]
 }

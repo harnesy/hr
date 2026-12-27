@@ -2,14 +2,17 @@
 // Opens a page in a Chromium-family browser at several widths, light and dark, and says what is wrong before a person sees it:
 // sideways scroll, words cut off, text with too little contrast, words that run over a drawing, errors, anything it loads from outside. Saves pictures.
 // Contrast is read from the picture itself: what is painted under each line of text, whatever put it there.
-//   node look.mjs <file.html | address> <out folder> [--widths 390,1024,1280,1440,1920] [--themes light,dark]
-//        [--part <data-part key> …] [--full] [--vision deuteranopia] [--max 800] [--sheet 5] [--allow-net]
-// Default: one picture of the first screen per width and theme. --part: that element alone, in the page. --full: the whole
+//   node look.mjs <file.html | folder | address> <out folder> [--widths 390,1024,1280,1440,1920] [--themes light,dark]
+//        [--piece <data-piece name> …] [--full] [--vision deuteranopia] [--max 800] [--sheet 5] [--allow-net]
+// A folder: every .html in it, each whole. A page that says data-width on its <html> is looked at in that window alone: so the
+// views build.mjs of the skill brandbook-build makes are seen as harnsy draws them.
+// --share 1/3, 2/3, 3/3: a large folder in parts, each a run of its own, side by side.
+// Default: one picture of the first screen per width and theme. --piece: what carries that data-piece alone, in the page. --full: the whole
 // page in pieces. --max: the longest side of a saved picture in pixels, 0 for its real size. --sheet 5: beside them one
 // sheet.png with all pictures small, 5 in a row, to look at first.
 //   node look.mjs --export <file.svg | folder> <out.png | out folder> [--book <book folder>]
-// --export: a drawing as PNG at its own size, a folder with all its drawings. Fonts are those of the book: the @font-face
-// rules of its tokens.css; the book folder is found above the drawing, or named with --book.
+// --export: a drawing as PNG at its own size, a folder with all its drawings. Fonts are those of the book: look.fonts
+// of its brandbook.json, before there is a book the @font-face rules of tokens.css; found above the drawing, or named with --book.
 // --inventory: no pictures; what the page really uses, counted: colours, fonts, sizes, corners, kinds of elements. For a study
 // of a site; one width and theme are enough. A public address is opened with --allow-net, a page or two at a time.
 // Network: a file is opened without any; an address you name may load from its own host only. The rest is stopped and named,
@@ -24,22 +27,27 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2);
-const opt = { widths: '390,1024,1280,1440,1920', themes: 'light,dark', max: '800', sheet: '0', vision: 'none', book: '', part: [] };
+const opt = { widths: '390,1024,1280,1440,1920', themes: 'light,dark', max: '800', sheet: '0', share: '1/1', vision: 'none', book: '', piece: [] };
 const flags = new Set(), rest = [];
 for (let i = 0; i < argv.length; i++) {
   const k = argv[i].slice(2);
   if (!argv[i].startsWith('--')) rest.push(argv[i]);
-  else if (k === 'part') opt.part.push(argv[++i]);
+  else if (k === 'piece') opt.piece.push(argv[++i]);
   else if (k in opt) opt[k] = argv[++i];
   else flags.add(k);
 }
 const die = (m) => { console.error(m); process.exit(2); };
 const [target, out] = rest;
-if (!target || !out) die('usage: node look.mjs <file.html | address> <out folder> [options]');
+if (!target || !out) die('usage: node look.mjs <file.html | folder | address> <out folder> [options]');
 if (typeof WebSocket === 'undefined') die('node 22 or newer is needed (it has WebSocket built in)');
 const address = /^https?:/i.test(target);
-const url = address ? target : pathToFileURL(path.resolve(target)).href;
 if (!address && !fs.existsSync(target)) die(`${target}: no such file`);
+const folder = !address && !flags.has('export') && fs.statSync(target).isDirectory();
+const [part, shares] = opt.share.split('/').map(Number);
+if (!(part >= 1 && part <= shares)) die('--share 2/3: the second of three parts of a folder');
+const list = folder ? fs.readdirSync(target).filter((f) => /\.html$/i.test(f)).sort().filter((_, i) => i % shares === part - 1).map((f) => path.join(target, f)) : [target];
+if (!list.length) die(`${target}: no .html in it`);
+let url = address ? target : pathToFileURL(path.resolve(list[0])).href;
 if (flags.has('export') && address) die('--export takes a file or a folder, not an address');
 if (!flags.has('export') && /\.svg$/i.test(target)) die(`${target} is a drawing: --export makes a PNG of it; to have it checked, put it into a page`);
 const root = process.getuid?.() === 0;
@@ -95,7 +103,7 @@ const inspect = () => {
   const lum = (c) => { const [r, g, b] = c.map((x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const vw = document.documentElement.clientWidth;
-  const name = (e) => { const p = e.closest('[data-part]')?.dataset.part ?? e.closest('[data-section]')?.dataset.section ?? 'page'; return `${p}: "${e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}"`; };
+  const name = (e) => { const p = e.closest('[data-piece]')?.dataset.piece ?? 'page'; return `${p}: "${e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}"`; };
   const low = new Map(), cut = new Set(), wide = new Set();
   let least = 99;
   const pictured = [];
@@ -149,7 +157,8 @@ const inspect = () => {
     if (c < least) least = c;
     if (c < (big ? 3 : 4.5)) low.set(name(e), `${c.toFixed(2)}:1`);
   }
-  return { sideways: document.documentElement.scrollWidth - vw, height: document.documentElement.scrollHeight, wide: [...wide].slice(0, 8), cut: [...cut].slice(0, 8), low: [...low].slice(0, 12), least, pictured };
+  const blank = [...document.images].filter((i) => i.checkVisibility() && i.complete && !i.naturalWidth).map((i) => (i.alt || i.getAttribute('src') || '').slice(0, 60));
+  return { blank, sideways: document.documentElement.scrollWidth - vw, height: document.documentElement.scrollHeight, wide: [...wide].slice(0, 8), cut: [...cut].slice(0, 8), low: [...low].slice(0, 12), least, pictured };
 };
 
 // The page without its words is photographed, and the pixels under each line are compared with its colour. A line fails when
@@ -242,8 +251,7 @@ try {
     await Promise.race([loaded, late]);
     if (address && status.get(loaderId) >= 400) throw new Error(`${url}: answers with the error ${status.get(loaderId)}; nothing was looked at`);
   };
-  const shot = async (file, clip) => {
-    const max = Number(opt.max);
+  const shot = async (file, clip, max = Number(opt.max)) => {
     const scale = max ? Math.min(1, max / Math.max(clip.width, clip.height)) : 1;
     const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...clip, scale } });
     fs.writeFileSync(path.join(out, file), Buffer.from(data, 'base64'));
@@ -262,7 +270,7 @@ try {
     if (!drawings.length) throw new Error(`${target}: no .svg in it`);
     let book = opt.book;
     for (let d = path.resolve(whole ? target : path.dirname(target)); !book; d = path.dirname(d)) {
-      if (fs.existsSync(path.join(d, 'tokens.css'))) book = d;
+      if (['brandbook.json', 'tokens.css'].some((f) => fs.existsSync(path.join(d, f)))) book = d;
       if (d === path.dirname(d)) break;
     }
     const within = (dir, p) => { // a file of that folder as a data: address; nothing from elsewhere
@@ -273,10 +281,13 @@ try {
       if (!type) throw new Error(`${p}: neither a picture nor a font`);
       return `data:${type};base64,${fs.readFileSync(f).toString('base64')}`;
     };
-    if (book && !fs.existsSync(path.join(book, 'tokens.css'))) throw new Error(`${book}: no tokens.css in it, so not a book folder`);
-    const faces = book ? (fs.readFileSync(path.join(book, 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').match(/@font-face\s*\{[^}]*\}/g) ?? [])
-      .map((r) => r.replace(/url\(\s*["']?(?!data:)([^"')]+)["']?\s*\)/g, (_, p) => `url(${within(book, p)})`)) : [];
-    console.log(book ? `fonts: ${faces.length} @font-face rules of ${path.join(book, 'tokens.css')}` : 'fonts: no book folder above the drawing (tokens.css); name it with --book');
+    const has = (f) => book && fs.existsSync(path.join(book, f)), look = has('brandbook.json') ? 'brandbook.json' : has('tokens.css') ? 'tokens.css' : '';
+    if (book && !look) throw new Error(`${book}: neither brandbook.json nor tokens.css in it, so not a book folder`);
+    const css = (f) => fs.readFileSync(path.join(book, f), 'utf8');
+    const faces = !look ? [] : look === 'tokens.css'
+      ? (css(look).replace(/\/\*[\s\S]*?\*\//g, '').match(/@font-face\s*\{[^}]*\}/g) ?? []).map((r) => r.replace(/url\(\s*["']?(?!data:)([^"')]+)["']?\s*\)/g, (_, p) => `url(${within(book, p)})`))
+      : (JSON.parse(css(look)).look?.fonts ?? []).map((f) => `@font-face{font-family:"${f.family}";src:url(${within(book, f.file)});font-weight:${f.weight || 'normal'};font-style:${f.style || 'normal'}${f.range ? `;unicode-range:${f.range}` : ''}}`);
+    console.log(book ? `fonts: ${faces.length} of ${path.join(book, look)}` : 'fonts: no book folder above the drawing (brandbook.json or tokens.css); name it with --book');
     await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
     await Promise.all(['DOM', 'CSS'].map((d) => send(`${d}.enable`)));
     for (const [from, to] of drawings) {
@@ -312,17 +323,23 @@ try {
   }
   if (opt.vision !== 'none') await send('Emulation.setEmulatedVisionDeficiency', { type: opt.vision });
   if (flags.has('export')) await exportAll();
-  else for (const width of opt.widths.split(',').map(Number)) {
-    const height = width < 700 ? 844 : Math.round(width * 0.625);
+  else for (const one of list) {
+  const name = folder ? `${path.basename(one, path.extname(one))}-` : '', [, only] = address ? [] : /^[^>]*>?\s*<html\b[^>]*\bdata-width="(\d+)"/i.exec(fs.readFileSync(one, 'utf8').slice(0, 2000)) ?? [];
+  const [, tall] = address ? [] : /^[^>]*>?\s*<html\b[^>]*\bdata-height="(\d+)"/i.exec(fs.readFileSync(one, 'utf8').slice(0, 2000)) ?? [];
+  if (!address) url = pathToFileURL(path.resolve(one)).href;
+  if (folder) seen.clear();
+  for (const width of only ? [Number(only)] : opt.widths.split(',').map(Number)) {
+    const height = Number(tall) || (width < 700 ? 844 : Math.round(width * 0.625));
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 700 });
     for (const theme of opt.themes.split(',')) {
       await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
-      await visit();
+      if (!folder || theme === opt.themes.split(',')[0]) await visit(); // a view changes its theme where it stands, as in harnsy
       await run(async (t) => { document.documentElement.dataset.theme = t; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, theme);
-      console.log(`${width} px, ${theme}`);
+      console.log(`${folder ? `${path.basename(one)}, ` : ''}${width} px, ${theme}`);
       if (flags.has('inventory')) { for (const [k, v] of Object.entries(await run(inventory))) console.log(`  ${k}: ${v.join('; ') || 'none'}`); continue; }
       const r = await run(inspect);
       if (r.sideways > 0) say(`scrolls sideways by ${r.sideways} px: ${r.wide.join(' | ')}`);
+      for (const b of r.blank) say(`a picture that does not show: "${b}"`);
       for (const c of r.cut) say(`words cut off: ${c}`);
       const low = new Map(r.low), lines = new Set();
       let least = r.least;
@@ -344,24 +361,30 @@ try {
       for (const [n, c] of [...low].slice(0, 12)) say(`contrast ${c}: ${n}`);
       for (const l of [...lines].slice(0, 12)) say(`words on a drawing: ${l}`);
       console.log(`  ${r.pictured.length} texts looked at in the pixels under them; least contrast on an even ground ${least === 99 ? 'none measured' : `${least.toFixed(2)}:1`}`);
-      const tag = `${width}-${theme}${opt.vision === 'none' ? '' : `-${opt.vision}`}`;
-      if (opt.part.length) {
-        for (const key of opt.part) {
-          const box = await run((k) => { const e = document.querySelector(`[data-part="${CSS.escape(k)}"],[data-section="${CSS.escape(k)}"]`); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; }, key);
-          if (box && box.width && box.height) await shot(`${key}-${tag}.png`, box); else say(`no element or section "${key}"`);
+      const tag = `${name}${width}-${theme}${opt.vision === 'none' ? '' : `-${opt.vision}`}`;
+      if (opt.piece.length) {
+        for (const key of opt.piece) {
+          const box = await run((k) => { const e = document.querySelector(`[data-piece="${CSS.escape(k)}"]`); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; }, key);
+          if (box && box.width && box.height) await shot(`${key}-${tag}.png`, box); else say(`nothing carries data-piece="${key}"`);
         }
       } else if (flags.has('full')) {
         const step = Math.round(width * (width < 700 ? 2 : 1));
         for (let y = 0, n = 1; y < r.height; y += step, n++) await shot(`page-${tag}-${String(n).padStart(2, '0')}.png`, { x: 0, y, width, height: Math.min(step, r.height - y) });
-      } else await shot(`first-${tag}.png`, { x: 0, y: 0, width, height });
+      } else if (folder) await shot(`${tag}.png`, { x: 0, y: 0, width, height: Math.max(1, Math.min(4000, await run(() => Math.ceil(document.documentElement.getBoundingClientRect().height)))) });
+      else await shot(`first-${tag}.png`, { x: 0, y: 0, width, height });
     }
   }
+  }
   if (Number(opt.sheet) && shots.length) {
+    const all = shots.splice(0), most = Number(opt.sheet) * 8;
+    for (let i = 0, n = 1; i < all.length; i += most, n++) {
+    const some = all.slice(i, i + most);
     await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
-    await content(`<!doctype html><body style="margin:0;padding:10px;background:#888;columns:${Number(opt.sheet)};column-gap:10px;font:13px sans-serif">${shots.map(([f, d]) => `<figure style="margin:0 0 10px;break-inside:avoid"><img src="data:image/png;base64,${d}" style="width:100%;display:block"><figcaption style="background:#fff;padding:2px 4px">${f}</figcaption></figure>`).join('')}</body>`);
+    await content(`<!doctype html><body style="margin:0;padding:10px;background:#888;columns:${Number(opt.sheet)};column-gap:10px;font:13px sans-serif">${some.map(([f, d]) => `<figure style="margin:0 0 10px;break-inside:avoid"><img src="data:image/png;base64,${d}" style="width:100%;display:block"><figcaption style="background:#fff;padding:2px 4px">${f}</figcaption></figure>`).join('')}</body>`);
     await run(() => Promise.all([...document.images].map((i) => i.decode())).then(() => 0));
     const height = await run(() => Math.ceil(document.body.getBoundingClientRect().height));
-    await shot('sheet.png', { x: 0, y: 0, width: 1600, height });
+    await shot(all.length > most ? `sheet-${shares > 1 ? `of-${part}-` : ''}${n}.png` : `sheet${shares > 1 ? `-of-${part}` : ''}.png`, { x: 0, y: 0, width: 1600, height }, 0);
+    }
   }
   console.log(bad ? `${bad} to fix` : `nothing found by the machine; now look at the ${flags.has('export') ? 'PNG' : 'pictures'}`);
 } catch (e) { console.error(e.message); end(2); await new Promise(() => {}); }

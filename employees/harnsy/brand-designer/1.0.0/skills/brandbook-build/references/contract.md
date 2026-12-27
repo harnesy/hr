@@ -1,73 +1,65 @@
-# The form of the book: the contract `brandbook-v1`
+# The form of the book: `brandbook-v2`, in short
 
-**The one place for it in this employee.** Contract in force: `docs/brandbook-v1.md` of the harnsy you work in. Read it before a hand-in:
+**The one place for it in this employee.** The harnsy you work in has the whole of it, and **it wins** over everything below and over `scripts/check-book.mjs`. Read it before the first book and before a hand-in:
 
 ```
-harnsy api GET docs/brandbook-v1.md
+harnsy api GET llms/brandbook.txt        # how a book is made, one element changed, handed in
+harnsy api GET docs/brandbook-v2.md      # every field, limit, call and refusal
 ```
 
-It answers: it wins over everything below, and over `scripts/check-book.mjs`. No such page or no harnsy: the form below holds.
-State of this text: draft of 27 December 2026, before the section's first release.
+No such page or no harnsy: the form below holds. State of this text: 28 December 2026.
 
-## The page
+## What a book is
 
-One HTML file, UTF-8, at most 5 MB. It loads nothing: pictures, fonts and styles are inside as `data:`. It opens in a closed frame: no storage, no network, perhaps no clipboard; it must be whole without its script.
+Data and elements in one zip, at most 50 MB. harnsy draws the menu, headings, cards, texts, colors and search from it, the same for every organization. **You make no page, no menu, no cover.**
 
-| Mark | Where | Rule |
-|---|---|---|
-| `data-section="key"` | outermost tag of a section | sections do not lie in each other |
-| `data-part="key"` | outermost tag of an element | elements do not lie in each other |
-| `<script type="application/json" id="brandbook">` | once | the entries of all marks, at most 512 KB |
-
-A key: `a-z`, `0-9`, `-`, 1 to 64, not beginning with `-`, used once in the whole page: a section and an element never share one. At most 200 elements.
-
-```json
-{
-  "v": 1,
-  "sections": [{"id": "components", "title": "Components"}],
-  "parts": [{
-    "id": "buttons", "title": "Buttons",
-    "use": "The main action of a screen: one.", "avoid": "Two main buttons side by side.",
-    "copy": "", "files": ["icons/arrow.svg"],
-    "way": [{"words": "make the lines thinner", "item": 12}]
-  }],
-  "way": [{"words": "…", "item": 12}],
-  "variants": [{"id": "buttons-round", "part": "buttons", "title": "Round buttons", "why": "Hard to read on a phone", "picture": "variants/buttons-round.png", "item": 12}]
-}
+```
+brandbook.json      at the root of the zip
+elements/<id>/…     html, css, js of the components
+files/…             logo, fonts, pictures, templates, sources
 ```
 
-`title` up to 80 characters; `use`, `avoid`, `why` up to 1000; `copy` up to 200; `words` up to 2000. A line of `way` has at least one of `words`, `item`, `ask`, `attachment` (the last three are numbers in harnsy). `files` and `picture` are paths inside the archive. `build.mjs` writes this block from `book.json`; the `file` of a section and the `labels` are for the builder only and stay out.
+`brandbook.json`: `"v": 2`, `lang`, `look`, `groups`, `elements`, `way`, `sources`.
+
+| Part | What stands in it |
+|---|---|
+| `look` | `vars` of the light theme, `vars_dark` only what differs, `fonts`: a row per file with `family`, `file`, `weight`, `style`, `range` |
+| `groups` | subsections: `id`, `in` one of the ten sections, `title` |
+| `elements` | `id`, `in` (a section or a group), `title` up to 80, `use` up to 1000: all required. `avoid`, `places`, `files`, `way`, `variants`, and one block or more |
+| `way` | the person's `words` as they said them, `item`, `ask`, `attachment` |
+| `variants` | what was not picked: `id`, `title`, `why`, `picture` (PNG, JPEG, WebP), `item` |
+| `sources` | your own files for the next designer |
+
+**Sections,** fixed: `idea`, `logo`, `colors`, `type`, `patterns`, `icons`, `components`, `screens`, `templates`, `rules`. **Places:** `site`, `app`, `blog`, `posts`, `ads`, `slides`, `documents`, `mail`, `video`, `profiles`, `print`, `code`; left out, the element is offered for everything.
+
+**Blocks,** drawn in this order: `text` (Markdown), `media` (`file`, `caption`, `ground`, `wrong`), `colors` (`name`, `value`, `dark`, `use`), `type` (`title`, `font`, `size`, `line`, `weight`, `sample`, `use`), `component` (`css`, `js`, `uses`, `views` with `title`, `html`, `width`, `height`). Every value is text in quotes; numbers are only `width`, `height`, `item`, `ask`, `attachment`.
+
+- **An id is a name for good:** 1 to 64 of `a-z`, `0-9`, `-`. It names the thing, not its look: `buttons`, not `orange-btn`. A new id is a new element without a history.
+- The first element of `logo` is the head of the book: a square PNG of 512 px or more, first in its `files`.
+- A view is the inside of `body`. Colors and fonts only by `var(--…)`; `uses` brings the css of other elements, never a copy. `width` for what looks at the window (1440 and 390 with one html file), `height` when the css uses `vh`.
+- Paths are whole, `files/…`. Nothing loads from the network. A picture that is an SVG sees no font of the page: letters as outlines.
 
 ## The variables
 
-| What | Names |
+`--brand-bg`, `-bg-soft`, `-surface` · `--brand-text`, `-text-2`, `-text-3`, `-link` · `--brand-line`, `-line-strong`, `-focus` · `--brand-accent`, `-on-accent` · `--brand-ok`, `-warn`, `-error`, `-info` · `--brand-chart-1` … `-6` · `--brand-font`, `-font-head`, `-font-mono` · `--brand-radius` (fields), `-radius-card`, `-radius-button`, `-gap`. The brand's own beside them: `--x-…`.
+
+## Hand in
+
+```
+base64 -w0 out/book.zip | harnsy api POST tasks/<id>/attachments name=book.zip content_base64=@-
+harnsy api GET brandbooks company='<organization>'                 # the book's number, the newest hand-in
+harnsy api POST brandbooks company='<organization>' name='<book>'  # none yet
+harnsy api POST brandbooks/<book>/handins book:='{"item":<id>,"attachment":<aid>}' made_from:=0 item:=<id> note='First hand-in'
+harnsy api POST brandbooks/<book>/releases handin:=<hand-in>       # only after the person's yes
+```
+
+A hand-in is a draft; agents get released versions only. `made_from`: the newest hand-in, `0` for the first. **A change of some elements** has `"only": true` and holds them whole, the files that changed, and `remove` for those that go: `compare.mjs --only` writes it.
+
+| Answer | What to do |
 |---|---|
-| Ground | `--brand-bg`, `--brand-bg-soft`, `--brand-surface` |
-| Text | `--brand-text`, `--brand-text-2`, `--brand-text-3`, `--brand-link` |
-| Lines | `--brand-line`, `--brand-line-strong`, `--brand-focus` |
-| Main colour | `--brand-accent`, `--brand-on-accent` |
-| States | `--brand-ok`, `--brand-warn`, `--brand-error`, `--brand-info` |
-| Charts | `--brand-chart-1` to `--brand-chart-6` |
-| Fonts | `--brand-font`, `--brand-font-head`, `--brand-font-mono` |
-| Sizes | `--brand-radius`, `--brand-radius-card`, `--brand-gap` |
+| `brandbook_faults` | all faults at once, each with its element: mend them all, hand in again |
+| `brandbook_newer` | somebody handed in after yours was made. Take theirs, make your change in it, hand in with that `made_from`. Never repeat yours with the new number |
+| `module_off` | this harnsy has no harnsy Max: the section takes no book. See «Without the section» in SKILL.md |
+| `other_org` | the book is of another organization: tell your lead |
 
-Light in `:root`, dark in a rule whose selector names `dark`.
-
-## The archive
-
-One zip, at most 50 MB: every file the entries name, by the same path, and the sources, so that the next designer goes on without you.
-
-## Hand-in to the section «Brand book»
-
-- A hand-in is the whole book and a draft. A release gives the newest draft its number; agents take released versions only.
-- Page and archive go in by the work item and its attachments, with `made_from`: the hand-in yours was made from, `0` for the first; and one line on what changed.
-
-```
-harnsy api GET brandbooks company='<organization>'
-harnsy api POST brandbooks/<id>/handins page:='{"item": 12, "attachment": 34}' archive:='{"item": 12, "attachment": 35}' made_from:=0 item:=12 note='First version'
-harnsy api POST brandbooks/<id>/releases handin:=<number>        # only after the person's yes
-```
-
-- `brandbook_marks`: the faults of the page, all in one answer; mend them and hand in again.
-- `brandbook_newer`: somebody handed in after the version yours was made from. Take theirs, put your change in again.
-- `module_off`: this harnsy has no right to write books. Hand in the page and the archive on the item, and say so.
+The codes of the faults are those `check-book.mjs` prints: `bad_json`, `bad_id`, `twice`, `bad_field`, `unknown`, `circle`, `used`, `bad_path`, `no_file`, `network`, `bad_var`, `bad_color`, `breaks_out`, `heavy`, `vh`, `empty`; `too_large` stands for a limit.

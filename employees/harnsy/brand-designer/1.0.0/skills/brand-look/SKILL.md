@@ -10,7 +10,7 @@ A drawing is right when you have seen it, not when the code is right. Every pict
 ## The machine first
 
 ```
-node scripts/look.mjs out/brandbook.html look --sheet 5
+node scripts/look.mjs out/material.html look --sheet 5
 ```
 
 It opens the page at 390, 1024, 1280, 1440 and 1920 px in both themes, prints what it finds and saves pictures; `look/sheet.png` holds them all in small. Exit 0: it found nothing. Exit 1: something to fix.
@@ -21,15 +21,18 @@ It opens the page at 390, 1024, 1280, 1440 and 1920 px in both themes, prints wh
 | `words cut off` | text is hidden by its own box |
 | `contrast` | text under 4.5:1 (large text under 3:1) on an even ground |
 | `words on a drawing` | a line of text has a drawing running through it, or stands on a colour too near its own |
+| `a picture that does not show` | its file is broken: often an SVG without `xmlns` |
 | `loads from outside, stopped` | the page is not whole; in harnsy it would come without that piece |
-| `takes a file beside the page` | the same for a file on this machine: fine in a draft, a fault in a finished book |
+| `takes a file beside the page` | the same for a file on this machine: fine in a draft, a fault in what is handed over |
 | `error on the page` | its script fails |
 
 Both kinds of contrast are read from the picture: whatever is painted under a line counts, a picture, an SVG or a background.
 
 Examples that are wrong on purpose get the attribute `data-wrong` and are left out.
 
-More: `--part buttons` one element alone in its page; `--full` the whole page in pieces; `--max 0` real size; `--vision deuteranopia` (also `protanopia`, `tritanopia`, `achromatopsia`) for charts and states; `--inventory` counts what a page uses. A long book: run two or three widths side by side, not more, a browser is heavy.
+**The views of a book:** `node scripts/look.mjs out/views look --widths 390,1024 --sheet 7` opens every page of the folder, each screen in the window it was made for. Many views: `--share 1/3`, `2/3` and `3/3` side by side, each into a folder of its own.
+
+More: `--piece street` what carries that `data-piece` alone in its page; `--full` the whole page in pieces; `--max 0` real size; `--vision deuteranopia` (also `protanopia`, `tritanopia`, `achromatopsia`) for charts and states; `--inventory` counts what a page uses. A large page: run two or three widths side by side, not more, a browser is heavy.
 
 It needs node 22 and a Chromium-family browser on the machine. Neither there? Use the browser tool you have, take the same widths and themes, and check the table by eye. Never install a browser without the person's yes.
 
@@ -39,7 +42,7 @@ It needs node 22 and a Chromium-family browser on the machine. Neither there? Us
 node scripts/look.mjs --export book/files/templates book/files/templates
 ```
 
-Every `.svg` of the folder becomes a `.png` at its own size, drawn with the fonts of the book (the `@font-face` rules of its `tokens.css`; `--book <folder>` names the book when it is not above the drawing). One file: `--export post.svg post.png`. Exit 1 with `letters in …, a font of this machine`: the book's font is missing or has not these letters; the picture would look different elsewhere.
+Every `.svg` of the folder becomes a `.png` at its own size, drawn with the fonts of the book (`look.fonts` of its `brandbook.json`, before there is a book the `@font-face` rules of `tokens.css`; `--book <folder>` names it when it is not above the drawing). One file: `--export post.svg post.png`. Exit 1 with `letters in …, a font of this machine`: the book's font is missing or has not these letters; the picture would look different elsewhere.
 
 ## What it opens
 
@@ -66,4 +69,4 @@ Fix, build, look again. Only then ask or hand in.
 
 ## Say what was not seen
 
-Chromium at a set width is not a phone, and a screen is not paper. Keep the list `NOT-CHECKED.md` true: other browsers, a real phone, print, a projector, mail programs, an image generator nobody ran. It goes into the book's last section and into the hand-over.
+Chromium at a set width is not a phone, and a screen is not paper. Keep the list `NOT-CHECKED.md` true: other browsers, a real phone, print, a projector, mail programs, an image generator nobody ran. It goes into the hand-over and into `sources/` of the book.

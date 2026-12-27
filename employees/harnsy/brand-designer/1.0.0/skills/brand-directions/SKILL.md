@@ -54,7 +54,7 @@ It happens more often than not. Then a second step before the book, with 2–3 *
 - **neighbours:** on one page some parts use one, some the other, and what makes them a family is shared: angle, thickness, corner, colours, type;
 - **passage:** in a few places one turns into the other.
 
-**«Join them» means a family, never a collage.** Everything in one picture fights, and the person sees it at once. Each kind stays whole and simple, has its own places, and all share one grid, line, corner, palette and type. Ask 2 looks like ask 1. The answer becomes the table **«what where»**: you make → take → why. It opens the page of the next step and later the book.
+**«Join them» means a family, never a collage.** Everything in one picture fights, and the person sees it at once. Each kind stays whole and simple, has its own places, and all share one grid, line, corner, palette and type. Ask 2 looks like ask 1. The answer becomes the table **«what where»**: you make → take → why. It opens the page of the next step and is the element `what-where` of the book.
 
 ## 6. The material: families to pick from
 
@@ -69,7 +69,7 @@ Now the stuff itself: backgrounds, patterns, ornaments, elements. A person who i
   node scripts/material.mjs work/brand/material work/brand/out     # → material.html and ask.json, checked
   ```
 - **Ask 3: one ask, a question per family**, several may be picked, one recommended in each.
-- The picked ones as files for the book:
+- The picked ones as files for the book, once `build.mjs new` of brandbook-build has made its folder:
   `node scripts/material.mjs take work/brand/material work/brand/book/files/patterns street doorplate`
 
 ## When nothing fits

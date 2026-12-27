@@ -1,63 +1,66 @@
 #!/usr/bin/env node
-// What changed between two versions of a book, element by element. Write the note on a new version from it.
-//   node compare.mjs old.html new.html [old.zip new.zip]
-// An element counts as changed when its HTML, its entry, a style rule that touches it, a variable those rules use, or one
-// of its files differs. A change only in the page's script is not seen. An estimate by names of classes, not a browser.
+// What changed between two books, element by element, and the hand-in of that change alone.
+//   node compare.mjs <old zip or folder> <new zip or folder> [--only <change.zip>]
+// An element is changed when its entry or the bytes of a file it names differ: that raises its version. Where it stands, its way
+// and its variants raise none. «seen in» lists what uses a changed element: its version stays, its look does not.
+// --only: a zip with "only": true: the elements, groups and files that differ, nothing else. It is put into the old book and
+// compared with the new one before it is written. The old book must be the newest hand-in.
 import fs from 'node:fs';
-import { scan, ancestors, cssRules, variables, resolve, zipList } from './page.mjs';
+import { isDeepStrictEqual as same } from 'node:util';
+import { JSON_NAME, readBook, over, filesOf, named, zipWrite } from './book.mjs';
+import { checkBook, report } from './check-book.mjs';
 
-function read(html, zip) {
-  const els = scan(html);
-  const block = els.find((e) => e.tag === 'script' && e.attrs.id === 'brandbook');
-  const doc = block ? JSON.parse(block.text) : {};
-  const rules = cssRules(els.filter((e) => e.tag === 'style').map((e) => e.text).join('\n'));
-  const vars = variables(rules);
-  const names = zip ? zipList(zip) : new Map();
-  const parts = new Map();
-  for (const el of els.filter((e) => e.attrs['data-part'] !== undefined)) {
-    const id = el.attrs['data-part'];
-    const inside = els.filter((e) => e.start >= el.start && e.end <= el.end).concat(ancestors(el));
-    const have = new Set();
-    for (const e of inside) {
-      have.add(e.tag);
-      for (const c of (e.attrs.class ?? '').split(/\s+/)) if (c) have.add(`.${c}`);
-      if (e.attrs.id) have.add(`#${e.attrs.id}`);
-    }
-    // A rule touches the element when every tag, class and id of one of its selectors is there. Theme switches always are.
-    const touches = (sel) => sel.split(',').some((s) => {
-      const bare = s.replace(/\[[^\]]*\]/g, ' ').replace(/::?[\w-]+(\([^)]*\))?/g, ' ');
-      const want = [...bare.matchAll(/([.#]?)([a-zA-Z][\w-]*)/g)].map((m) => m[1] ? m[0] : m[0].toLowerCase());
-      return want.length > 0 && want.every((w) => have.has(w));
-    });
-    const mine = rules.filter((r) => touches(r.selector) && !/^(:root|html|body)$/.test(r.selector));
-    const body = html.slice(el.start, el.end);
-    const text = mine.map((r) => `${r.media}|${r.selector}{${r.body}}`).join('\n');
-    const used = [...new Set([...(body + text).matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]))].sort();
-    const entry = (doc.parts ?? []).find((p) => p.id === id) ?? {};
-    const { way, ...shown } = entry;
-    parts.set(id, {
-      title: entry.title ?? id,
-      look: body.replace(/\s+/g, ' '),
-      style: text.replace(/\s+/g, ' '),
-      color: used.map((n) => `${n}:${resolve(n, vars.light)}/${resolve(n, vars.dark)}`).join(';'),
-      entry: JSON.stringify(shown),
-      files: (entry.files ?? []).map((f) => `${f}:${names.get(f)?.crc ?? '?'}`).join(';'),
-    });
+const args = process.argv.slice(2), at = args.indexOf('--only');
+const to = at >= 0 ? args.splice(at, 2)[1] : null;
+if (args.length !== 2 || to === undefined) { console.error('usage: node compare.mjs <old zip or folder> <new zip or folder> [--only <change.zip>]'); process.exit(2); }
+try {
+  const [was, now] = args.map((p) => { const book = readBook(p); return { book, doc: JSON.parse(book.raw) }; });
+  if (was.doc.v !== 2 || now.doc.v !== 2) throw new Error('not two books of the form 2');
+  if (now.doc.only || was.doc.only) throw new Error('compare whole books, not a change of some elements');
+  const bytes = (p) => was.book.has(p) === now.book.has(p) && (!was.book.has(p) || was.book.read(p).equals(now.book.read(p)));
+  const shown = ({ in: _, way, variants, ...e }) => e;
+  const old = new Map((was.doc.elements ?? []).map((e) => [e.id, e])), next = now.doc.elements ?? [];
+  const out = { v: 2, only: true }, send = [], changed = new Set();
+  let still = 0;
+  for (const e of next) {
+    const o = old.get(e.id);
+    if (!o) { send.push(e); changed.add(e.id); console.log(`new      ${e.id} (${e.title})`); continue; }
+    const files = [...new Set([...filesOf(was.book, o), ...filesOf(now.book, e)])].filter((p) => !bytes(p)), entry = !same(shown(o), shown(e));
+    if (entry || files.length) { changed.add(e.id); console.log(`changed  ${e.id} (${e.title}): ${[entry && 'its entry', ...files].filter(Boolean).join(', ')}`); }
+    else if (o.in !== e.in) console.log(`moved    ${e.id} (${e.title}): ${o.in} → ${e.in}`);
+    else if (!same(o, e)) console.log(`way      ${e.id} (${e.title}): its history or variants`);
+    else still++;
+    if (!same(o, e) || files.length || (e.variants ?? []).some((v) => v.picture && !bytes(v.picture))) send.push(e);
   }
-  return parts;
-}
-
-const [a, b, za, zb] = process.argv.slice(2);
-if (!b) { console.error('usage: node compare.mjs old.html new.html [old.zip new.zip]'); process.exit(2); }
-const load = (f) => f ? fs.readFileSync(f) : null;
-const was = read(load(a).toString('utf8'), load(za)), now = read(load(b).toString('utf8'), load(zb));
-const WHAT = { look: 'its drawing', style: 'its styles', color: 'its variables', entry: 'its rules', files: 'its files' };
-let same = 0, changed = 0, fresh = 0, gone = 0;
-for (const [id, n] of now) {
-  const w = was.get(id);
-  if (!w) { fresh++; console.log(`new      ${id} (${n.title})`); continue; }
-  const diff = Object.keys(WHAT).filter((k) => w[k] !== n[k]);
-  if (diff.length) { changed++; console.log(`changed  ${id} (${n.title}): ${diff.map((k) => WHAT[k]).join(', ')}`); } else same++;
-}
-for (const [id, w] of was) if (!now.has(id)) { gone++; console.log(`gone     ${id} (${w.title})`); }
-console.log(`${changed} changed, ${fresh} new, ${gone} gone, ${same} the same`);
+  const gone = [...old.keys()].filter((id) => !next.some((e) => e.id === id));
+  for (const id of gone) console.log(`gone     ${id} (${old.get(id).title})`);
+  const uses = next.filter((e) => !changed.has(e.id) && e.component?.uses?.some((u) => changed.has(u))).map((e) => e.id);
+  if (uses.length) console.log(`seen in  ${uses.join(', ')}: look at them too`);
+  const [groupsWas, groupsNow] = [was.doc.groups ?? [], now.doc.groups ?? []];
+  const groups = groupsNow.filter((g) => !same(g, groupsWas.find((x) => x.id === g.id)));
+  gone.push(...groupsWas.filter((g) => !groupsNow.some((x) => x.id === g.id)).map((g) => g.id));
+  const look = !same(was.doc.look, now.doc.look) || (now.doc.look?.fonts ?? []).some((f) => !bytes(f.file));
+  if (look) console.log('look     variables or fonts: every element wears them');
+  console.log(`${changed.size} changed or new, ${gone.length} gone, ${still} the same`);
+  if (to) {
+    if (look) out.look = now.doc.look ?? {};
+    if (groups.length) out.groups = groups;
+    if (send.length) out.elements = send;
+    if (gone.length) out.remove = gone;
+    for (const k of Object.keys({ ...was.doc, ...now.doc })) {
+      if (['v', 'only', 'look', 'groups', 'elements', 'remove'].includes(k)) continue;
+      if (!same(was.doc[k], now.doc[k]) || (k === 'sources' && (now.doc.sources ?? []).some((p) => !bytes(p)))) out[k] = now.doc[k] ?? (k === 'lang' ? '' : []);
+    }
+    if (Object.keys(out).length === 2) throw new Error('nothing differs; nothing written');
+    const files = [...named(now.book, now.doc)].filter((p) => now.book.has(p) && !bytes(p));
+    const raw = Buffer.from(`${JSON.stringify(out, null, 1)}\n`), made = over(out, was.doc).doc;
+    const order = (d) => ['groups', 'elements'].map((k) => (d[k] ?? []).map((x) => x.id));
+    if (!same(order(made), order(now.doc))) console.log('warning: a change of some elements cannot set their order: new ones go to the end of their place. Does the order matter, hand in the whole book');
+    const r = checkBook({ raw, names: files, has: (p) => files.includes(p), size: (p) => now.book.size(p), read: (p) => now.book.read(p), text: (p) => now.book.text(p) }, was.book);
+    if (r.faults.length) { console.log(`NOT WRITTEN: ${report(r)}`); process.exit(1); }
+    const by = (d) => Object.fromEntries((d.elements ?? []).map((e) => [e.id, e]));
+    if (!same(by(made), by(now.doc))) throw new Error('the change put into the old book does not give the new one; hand in the whole book');
+    fs.writeFileSync(to, zipWrite([{ name: JSON_NAME, data: raw }, ...files.map((p) => ({ name: p, data: now.book.read(p) }))]));
+    console.log(`${to}: ${send.length} elements, ${files.length} files`);
+  }
+} catch (e) { console.error(e.message); process.exit(2); }

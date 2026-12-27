@@ -18,7 +18,7 @@ How it shows in our work: The join is a planned step, asked before the book.
 Source: S1
 
 ### C3. The headline on the drawing
-Situation (teaching case): The cover is lovely at 1440 px. At 1024 the second line runs over the pattern, and a dark logo stands on the dark theme.
+Situation (teaching case): The first screen is lovely at 1440 px. At 1024 the second line runs over the pattern, and a dark logo stands on the dark theme.
 Decision: Draw the ground again with a free place for that width, use the light logo, run the look script at five widths in both themes, then look by eye.
 Why: The first screen is seen first and at every width; the book cannot break its own rule there.
 How it shows in our work: No hand-in without the look of all widths, with the list of what was not seen.
@@ -26,7 +26,7 @@ Source: S4
 
 ### C4. The beautiful font without a licence
 Situation (teaching case): The best headline font for a direction comes from a free download page that names no licence.
-Decision: Not used. A near one under an open font licence takes its place; the book names author, licence and source, and its text lies in the archive.
+Decision: Not used. A near one under an open font licence takes its place; the book names author, licence and source, and its text lies in the files of the book.
 Why: The book will be copied into every page and print the brand makes; so would be the problem.
 How it shows in our work: Fonts and pictures are a table in the last section, with no empty cell.
 Source: S5
