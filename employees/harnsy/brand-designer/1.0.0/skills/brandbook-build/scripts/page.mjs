@@ -156,7 +156,7 @@ export function zipWrite(files) {
   return Buffer.concat([...parts, dir, end]);
 }
 
-/** Map name → {size, crc} of a zip's files (folders left out). Reads the directory only. */
+/** Map name → {size, crc, packed, method, flags, mode, at} of a zip's files (folders left out). Reads the directory only. */
 export function zipList(buf) {
   const e = buf.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1'));
   if (e < 0) throw new Error('not a zip file');
@@ -165,8 +165,24 @@ export function zipList(buf) {
   for (let n = buf.readUInt16LE(e + 10); n > 0; n--) {
     const len = buf.readUInt16LE(p + 28);
     const name = buf.toString('utf8', p + 46, p + 46 + len);
-    if (!name.endsWith('/')) out.set(name, { size: buf.readUInt32LE(p + 24), crc: buf.readUInt32LE(p + 16) });
+    if (!name.endsWith('/')) {
+      if (out.has(name)) throw new Error(`${name}: twice in the archive`);
+      out.set(name, { size: buf.readUInt32LE(p + 24), crc: buf.readUInt32LE(p + 16), packed: buf.readUInt32LE(p + 20),
+        method: buf.readUInt16LE(p + 10), flags: buf.readUInt16LE(p + 8), mode: buf.readUInt32LE(p + 38) >>> 16, at: buf.readUInt32LE(p + 42) });
+    }
     p += 46 + len + buf.readUInt16LE(p + 30) + buf.readUInt16LE(p + 32);
   }
   return out;
+}
+
+/** The contents of one file of zipList; its size and checksum are proven. */
+export function zipRead(buf, name, f) {
+  if (f.flags & 1) throw new Error(`${name}: locked with a password`);
+  if (buf.readUInt32LE(f.at) !== 0x04034b50) throw new Error(`${name}: the archive is damaged`);
+  const from = f.at + 30 + buf.readUInt16LE(f.at + 26) + buf.readUInt16LE(f.at + 28);
+  const body = buf.subarray(from, from + f.packed);
+  if (f.method !== 0 && f.method !== 8) throw new Error(`${name}: packed in a way this does not read (${f.method})`);
+  const data = f.method ? zlib.inflateRawSync(body, { maxOutputLength: f.size + 1 }) : Buffer.from(body);
+  if (data.length !== f.size || CRC(data) !== f.crc) throw new Error(`${name}: the archive is damaged`);
+  return data;
 }

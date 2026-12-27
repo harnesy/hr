@@ -247,6 +247,9 @@
       {
         "name": "node",
         "min": "22"
+      },
+      {
+        "name": "chromium"
       }
     ],
     "keys": [],

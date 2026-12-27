@@ -14,6 +14,7 @@ A book is a tool: a person reads it from top to bottom, an agent takes one eleme
 ```
 node scripts/build.mjs new work/brand/book     # a folder with sections, components, variables; nothing is overwritten
 node scripts/build.mjs work/brand/book         # → work/brand/out/brandbook.html and brandbook-archive.zip, checked
+node scripts/build.mjs open old.zip work/brand/book   # a book folder out of an archive, for the next version
 ```
 
 The start is a skeleton in grey: nine sections, all common components with their states, the shared variables. Every `[[…]]` and every drawing is replaced by the picked direction, the components too: grey ones with a new colour are not a brand.
@@ -28,7 +29,7 @@ The start is a skeleton in grey: nine sections, all common components with their
 | `files/` | what others download: logo, patterns, templates, icons. Its paths are the archive's paths |
 | `fonts/` | the font files **and their licence texts** |
 
-In a section, `src="files/…"` and `url(files/…)` are put into the page by the builder; `{{svg files/logo/logo.svg}}` puts the drawing itself in.
+In a section, `src="files/…"` and `url(files/…)` are put into the page by the builder; `{{svg files/logo/logo.svg}}` puts the drawing itself in. Put real files there: a symbolic link is refused.
 
 ## 2. Order
 

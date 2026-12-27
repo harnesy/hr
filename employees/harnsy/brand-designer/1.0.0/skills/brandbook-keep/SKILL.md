@@ -9,7 +9,9 @@ What a person has accepted stays until their word. A book is not redrawn because
 
 ## Before you touch it
 
-1. Take the newest version, not the one you remember. In harnsy: `harnsy_brandbook` with `draft: true`, or the list and `download` of the book; else the newest archive on the work items. Unpack it into a new folder; its `source/`, the files beside it and `fonts/` are the book folder again.
+1. Take the newest version, not the one you remember. In harnsy: `harnsy_brandbook` with `draft: true`, or the list and `download` of the book; else the newest archive on the work items. Make the book folder out of it; a plain unpacking is not one:
+   `node <brandbook-build>/scripts/build.mjs open brandbook-archive.zip work/brand/book`
+   The folder must be new or empty. Build it once before you change anything: the page is the same as the one you took. An archive this script did not make is unpacked by hand and marked first (see below).
 2. Read its way: the words and decisions behind it. A wish may have been refused before, with a reason.
 3. Keep the old page and archive beside the new ones, with their number and date. Nothing is written over.
 

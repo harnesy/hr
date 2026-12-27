@@ -18,6 +18,14 @@ Working sizes that fit most places today. Each network changes its own: before a
 | Avatar | 512×512 | none | the mark within the middle circle |
 | Print | in mm, 3 mm bleed | | lines not under 0.25 mm; a test print before a run |
 
-Export each as SVG (words as text, so that they can be changed) and as PNG at its size. A template is tried with the longest headline somebody will write, and in every language of the brand.
+Export each as SVG (words as text, so that they can be changed) and as PNG at its size:
+
+```
+node <brand-look>/scripts/look.mjs --export book/files/templates book/files/templates
+```
+
+The PNG is drawn with the fonts in the book's `fonts/` and looks the same everywhere. The SVG does not carry its font: whoever changes its words installs the font from `fonts/` first, else another one is drawn. Say so in the book beside the templates. After each change of an SVG make its PNG again, and name both in the element's `files`.
+
+A template is tried with the longest headline somebody will write, and in every language of the brand.
 
 Look at each one small, as in a feed, before you call it ready.

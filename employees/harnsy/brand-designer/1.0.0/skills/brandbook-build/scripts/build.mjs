@@ -2,6 +2,7 @@
 // Puts a brand book together: one HTML page that loads nothing, and one archive.
 //   node build.mjs new <folder>          a new book folder from this skill's assets
 //   node build.mjs <folder> [out]        builds <out>/brandbook.html and <out>/brandbook-archive.zip, then checks them
+//   node build.mjs open <archive.zip> <new folder>   the book folder again out of an archive this script made
 // The folder:
 //   book.json        name, lang, labels, sections (with "file"), parts, way, variants
 //   tokens.css       the variables, light and dark; also put into the archive
@@ -11,11 +12,11 @@
 //   fonts/           font files and their licence texts
 //   files/           everything others download: logo, patterns, templates, icons; its paths are the archive's paths
 // In a section or a stylesheet: src="files/…" and url(fonts/…) become data: addresses; {{svg files/…svg}} puts the drawing
-// itself into the page, its ids made unique.
+// itself into the page, its ids made unique. A symbolic link in the folder is refused: it would bring in a file from elsewhere.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { zipWrite } from './page.mjs';
+import { zipWrite, zipList, zipRead } from './page.mjs';
 import { checkBook } from './check-book.mjs';
 
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
@@ -24,8 +25,16 @@ const TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg:
 const die = (msg) => { console.error(msg); process.exit(2); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const isLink = (p) => fs.lstatSync(p, { throwIfNoEntry: false })?.isSymbolicLink() ?? false;
+
+function mustBeEmpty(dir) {
+  if (!fs.existsSync(dir)) return;
+  if (!fs.statSync(dir).isDirectory()) die(`${dir} is a file; nothing written`);
+  if (fs.readdirSync(dir).length) die(`${dir} is not empty; nothing written`);
+}
+
 function start(dir) {
-  if (fs.existsSync(dir) && fs.readdirSync(dir).length) die(`${dir} is not empty; nothing written`);
+  mustBeEmpty(dir);
   for (const d of ['sections', 'fonts', 'files']) fs.mkdirSync(path.join(dir, d), { recursive: true });
   for (const f of fs.readdirSync(ASSETS)) {
     const to = f.startsWith('section-') ? path.join('sections', f.slice(8)) : f;
@@ -34,11 +43,41 @@ function start(dir) {
   console.log(`${dir}: replace every [[…]] and every drawing, then: node build.mjs ${dir}`);
 }
 
+// The way back: source/… to the top, tokens.css, components.css and fonts/ stay, all the rest is files/. Everything is read
+// and proven before the first file is written.
+function open(archive, dir) {
+  mustBeEmpty(dir);
+  const buf = fs.readFileSync(archive), MB = 1024 * 1024;
+  const list = zipList(buf);
+  if (!list.has('source/book.json')) die(`${archive}: no source/book.json in it, so it is not an archive of this script; nothing written`);
+  if (list.size > 1000 || [...list.values()].reduce((n, f) => n + f.size, 0) > 100 * MB) die(`${archive}: over 1000 files or 100 MB unpacked; nothing written`);
+  const files = new Map(), lost = [];
+  for (const [name, f] of list) {
+    if (/^\/|^[a-z]:|\\|[\0-\x1f]/i.test(name) || name.split('/').some((s) => s === '' || s === '.' || s === '..')) die(`${JSON.stringify(name)}: a name that leaves the folder; nothing written`);
+    if ((f.mode & 0o170000) === 0o120000) die(`${name}: a symbolic link; nothing written`);
+    const own = name.startsWith('source/');
+    const to = own ? name.slice(7) : /^(tokens\.css|components\.css|fonts\/.+)$/.test(name) ? name : `files/${name}`;
+    if (own && !/^(book\.(json|css|js)|sections\/.+)$/.test(to)) lost.push(name);
+    if (files.has(to)) die(`${name}: two files for ${to}; nothing written`);
+    files.set(to, zipRead(buf, name, f));
+  }
+  for (const d of ['sections', 'fonts', 'files']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+  for (const [to, data] of files) {
+    const p = path.join(dir, to);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, data, { flag: 'wx' });
+  }
+  if (lost.length) console.log(`warning: not of this script, the next build leaves them out: ${lost.join(', ')}`);
+  console.log(`${dir}: ${files.size} files, the book folder again; then: node build.mjs ${dir}`);
+}
+
 function walk(dir, base = dir) {
+  if (isLink(dir)) die(`${dir}: a symbolic link; put the file itself there`);
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.name.startsWith('.')) return [];
+    if (e.isSymbolicLink()) die(`${p}: a symbolic link; put the file itself there`);
     return e.isDirectory() ? walk(p, base) : [path.relative(base, p).split(path.sep).join('/')];
   });
 }
@@ -47,6 +86,7 @@ function build(dir, out) {
   const at = (p) => {
     const f = path.resolve(dir, p);
     if (!f.startsWith(path.resolve(dir) + path.sep)) die(`${p}: outside the book's folder`);
+    for (let q = f; q !== path.resolve(dir); q = path.dirname(q)) if (isLink(q)) die(`${q}: a symbolic link; put the file itself there`);
     if (!fs.existsSync(f)) die(`${p}: not in ${dir}`);
     return f;
   };
@@ -120,6 +160,7 @@ ${text('book.js').replace(/<\/script/gi, '<\\/script')}
       .map((f) => ({ name: `source/${f}`, data: fs.readFileSync(at(f)) })),
   ];
   const twice = files.map((f) => f.name).filter((f, i, all) => all.indexOf(f) !== i);
+  for (const d of ['fonts', 'source']) if (fs.existsSync(path.join(dir, 'files', d))) twice.push(`files/${d}`);
   if (twice.length) die(`twice in the archive: ${twice.join(', ')}; tokens.css, components.css, fonts/ and source/ are put in by this script`);
   const zip = zipWrite(files);
   fs.mkdirSync(out, { recursive: true });
@@ -136,7 +177,8 @@ ${text('book.js').replace(/<\/script/gi, '<\\/script')}
   process.exit(r.faults.length ? 1 : 0);
 }
 
-const [a, b] = process.argv.slice(2);
+const [a, b, c] = process.argv.slice(2);
 if (a === 'new' && b) start(b);
-else if (a && a !== 'new') build(a, b ?? path.join(a, '..', 'out'));
-else die('usage: node build.mjs new <folder> | node build.mjs <folder> [out]');
+else if (a === 'open' && b && c) { try { open(b, c); } catch (e) { die(`${b}: ${e.message}`); } }
+else if (a && a !== 'new' && a !== 'open') build(a, b ?? path.join(a, '..', 'out'));
+else die('usage: node build.mjs new <folder> | node build.mjs open <archive.zip> <new folder> | node build.mjs <folder> [out]');

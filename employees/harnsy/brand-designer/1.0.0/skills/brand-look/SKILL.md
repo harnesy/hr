@@ -19,16 +19,35 @@ It opens the page at 390, 1024, 1280, 1440 and 1920 px in both themes, prints wh
 |---|---|
 | `scrolls sideways` | something is wider than the window; the element is named |
 | `words cut off` | text is hidden by its own box |
-| `contrast` | text under 4.5:1 (large text under 3:1) on a plain ground |
+| `contrast` | text under 4.5:1 (large text under 3:1) on an even ground |
 | `words on a drawing` | a line of text has a drawing running through it, or stands on a colour too near its own |
-| `loads from outside` | the page is not whole; in harnsy it would come without that piece |
+| `loads from outside, stopped` | the page is not whole; in harnsy it would come without that piece |
+| `takes a file beside the page` | the same for a file on this machine: fine in a draft, a fault in a finished book |
 | `error on the page` | its script fails |
+
+Both kinds of contrast are read from the picture: whatever is painted under a line counts, a picture, an SVG or a background.
 
 Examples that are wrong on purpose get the attribute `data-wrong` and are left out.
 
 More: `--part buttons` one element alone in its page; `--full` the whole page in pieces; `--max 0` real size; `--vision deuteranopia` (also `protanopia`, `tritanopia`, `achromatopsia`) for charts and states; `--inventory` counts what a page uses. A long book: run two or three widths side by side, not more, a browser is heavy.
 
 It needs node 22 and a Chromium-family browser on the machine. Neither there? Use the browser tool you have, take the same widths and themes, and check the table by eye. Never install a browser without the person's yes.
+
+## A drawing as PNG
+
+```
+node scripts/look.mjs --export book/files/templates book/files/templates
+```
+
+Every `.svg` of the folder becomes a `.png` at its own size, drawn with the fonts of the book (the `@font-face` rules of its `tokens.css`; `--book <folder>` names the book when it is not above the drawing). One file: `--export post.svg post.png`. Exit 1 with `letters in …, a font of this machine`: the book's font is missing or has not these letters; the picture would look different elsewhere.
+
+## What it opens
+
+- **A file:** no network at all. What the page wants from outside is stopped and named.
+- **An address you name:** that page and what its own host sends. Other hosts are stopped and named; `--allow-net` lets them through. It is for looking at a public site in a study, a page or two at a time.
+- It sends nothing of yours: the browser is started for this run with an empty profile, without your sign-ins, its own background traffic switched off, and is removed at the end.
+- Exit 2: nothing was looked at. The address does not answer, or answers with an error; its numbers belong in no study.
+- As root the browser has no sandbox, so then it opens files only, no address.
 
 ## Then your own eyes
 
