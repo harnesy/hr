@@ -47,6 +47,13 @@
    "files": []
   },
   {
+   "id": "logo-icons",
+   "title": "Icons for the browser tab and the phone",
+   "use": "[[Where to take it.]]",
+   "avoid": "[[Where not.]]",
+   "files": []
+  },
+  {
    "id": "logo-framed",
    "title": "In a frame, a plate, a header",
    "use": "[[Where to take it.]]",
@@ -119,6 +126,20 @@
   {
    "id": "pattern-calm",
    "title": "[[Name of the calm ground]]",
+   "use": "[[Where to take it.]]",
+   "avoid": "[[Where not.]]",
+   "files": []
+  },
+  {
+   "id": "ornament-main",
+   "title": "[[Name of the ornament]]",
+   "use": "[[Where to take it.]]",
+   "avoid": "[[Where not.]]",
+   "files": []
+  },
+  {
+   "id": "element-main",
+   "title": "[[Name of the element]]",
    "use": "[[Where to take it.]]",
    "avoid": "[[Where not.]]",
    "files": []
@@ -245,6 +266,13 @@
   {
    "id": "screen-hero-calm",
    "title": "First screen, calm",
+   "use": "[[Where to take it.]]",
+   "avoid": "[[Where not.]]",
+   "files": []
+  },
+  {
+   "id": "screen-product",
+   "title": "Inside the product",
    "use": "[[Where to take it.]]",
    "avoid": "[[Where not.]]",
    "files": []

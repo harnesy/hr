@@ -1,0 +1,35 @@
+{
+ "lang": "en",
+ "title": "[[12 to 16 drawings in four families]]",
+ "intro": "[[What this is, in one sentence. One question per family is on the work item; several may be picked.]]",
+ "accepted": ["[[what the person has picked already, and what stays]]"],
+ "colors": {"ink": "var(--brand-accent)", "accent": "var(--brand-chart-2)", "ground": "var(--brand-bg)"},
+ "logo": {"light": "drawings/logo.svg", "dark": "drawings/logo-on-dark.svg"},
+ "client": {"ink": "#6b2f7a", "on": "#ffffff", "accent": "#c06a00", "logo": "drawings/customer.svg"},
+ "places": [
+  {"id": "site", "title": "First screen of the site", "file": "place-site.html", "width": 1200, "height": 640, "card": "light"},
+  {"id": "product", "title": "Inside the product", "file": "place-product.html", "width": 1200, "height": 460, "card": "dark"},
+  {"id": "phone", "title": "Phone", "file": "place-phone.html", "width": 390, "height": 640, "card": "light"},
+  {"id": "empty", "title": "Nothing here yet", "file": "place-empty.html", "width": 720, "height": 500},
+  {"id": "signin", "title": "Sign-in", "file": "place-signin.html", "width": 1200, "height": 620},
+  {"id": "slide", "title": "Cover of a slide", "file": "place-slide.html", "width": 1280, "height": 720},
+  {"id": "post", "title": "Post", "file": "place-post.html", "width": 1080, "height": 1080},
+  {"id": "small", "title": "Small sizes", "file": "place-small.html", "width": 520, "height": 300}
+ ],
+ "families": [
+  {"id": "backgrounds", "title": "Backgrounds", "slot": "ground", "text": "[[Quiet, for large areas.]]", "question": "Which backgrounds do we keep? Several may be picked.",
+   "items": [{"id": "[[key]]", "title": "[[Name]]", "says": "[[what it says about the brand, one line]]", "for": "[[places]]", "weak": "[[where it fails]]", "recommended": true, "why": "[[one line]]", "recipe": "--kind hills --lines 3 --opacity 0.3"}]},
+  {"id": "patterns", "title": "Patterns", "slot": "ground", "text": "[[Loud, seen from afar.]]", "question": "Which patterns do we keep? Several may be picked.",
+   "items": [{"id": "[[key]]", "title": "[[Name]]", "says": "[[…]]", "for": "[[…]]", "weak": "[[…]]", "recommended": true, "why": "[[…]]", "recipe": "--kind rows --shape drawings/part.svg --cell 80 --angle -12"}]},
+  {"id": "ornaments", "title": "Ornaments", "slot": "edge", "text": "[[Edges, dividers, frames.]]", "question": "Which ornaments do we keep? Several may be picked.",
+   "items": [{"id": "[[key]]", "title": "[[Name]]", "says": "[[…]]", "for": "[[…]]", "weak": "[[…]]", "recommended": true, "why": "[[…]]", "recipe": "--kind band --shape drawings/part.svg --cell 40"}]},
+  {"id": "elements", "title": "Elements", "slot": "mark", "text": "[[Signs of sections, plates, numbers of steps, states.]]", "question": "Which elements do we keep? Several may be picked.",
+   "items": [{"id": "[[key]]", "title": "[[Name]]", "says": "[[…]]", "for": "[[…]]", "weak": "[[…]]", "recommended": true, "why": "[[…]]", "file": "drawings/[[plate]].svg"}]}
+ ],
+ "together": "[[Why these four are one hand.]]",
+ "whatWhere": [["[[First screen of the site]]", "[[1 and 9]]", "[[one reason]]"]],
+ "same": ["[[one line width]]", "[[one corner]]", "[[one step of the grid]]", "[[one bright place]]"],
+ "rules": ["One leads in a picture; two side by side fight.", "Words never lie on a drawing.", "Nothing under tables, forms and documents."],
+ "studied": [{"who": "[[brand or tradition]]", "url": "https://…", "how": "[[what makes it work]]", "took": "[[the idea, never a shape]]"}],
+ "thrownOut": [{"title": "[[Name]]", "why": "[[one line]]"}]
+}

@@ -19,7 +19,7 @@ What a person has accepted stays until their word. A book is not redrawn because
 
 1. **A small fix** (a wrong value, a crooked logo in a plate): mend it, and everywhere the same thing stands.
 2. **A change of look:** show it first. Before and after side by side, on a real layout, one picture per proposal, five to ten at most, the strongest first. One ask, several may be picked, one line why for each. What stays, and why, is part of the answer.
-3. **New patterns** begin with a study of what exists, then 5–9 new ones on equal cards, dark and light, with words on them. «Too aggressive» and «dull» are both answers to a pattern drawn without one.
+3. **New patterns or elements** go the way of the first ones, `references/material.md` of the skill brand-directions: a look at what others do, then families on the brand's real places, one ask with a question per family. The accepted ones stand on top of the page and are not asked about again. «Too aggressive» and «dull» are both answers to a pattern drawn without a study.
 4. **Picked changes are solved together first.** Each picture showed its own change alone; where two meet, decide one rule before drawing.
 5. **Then everything that follows:** templates, documents, examples, the overview, counts in the texts, files in the archive.
 6. **After a change of pattern, colour or type look over the whole book** and list what now falls out of tone: that is the next proposal, not a silent change.
@@ -36,6 +36,10 @@ It names each element that changed and why. More changed than you meant? Find ou
 Then the hand-in as in brandbook-build: a draft first, a release after the person's yes. Marks keep their names. **Going back** makes a new version equal to the old one; an element that is taken back is looked at with today's colours.
 
 Tell the leads whose work took a changed element what changed, in one message. Whether they follow is theirs to decide.
+
+## When the kit is built
+
+What builders decide on the way is worth more than what was drawn: a grey that had to be darker, a height, a colour for an unread row. Ask for the list when the kit is live, or read it out of their stylesheet, and bring it into the book as its next version: values, components, `kit.md`'s answers. Two answers to one question is the beginning of two brands. Only then come the rest of the pages: they take their parts from a book that is true.
 
 ## An older book without marks
 

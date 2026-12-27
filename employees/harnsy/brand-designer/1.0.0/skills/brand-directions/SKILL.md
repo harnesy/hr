@@ -1,11 +1,11 @@
 ---
 name: brand-directions
-description: Draw two or three directions of a brand as pictures in real use, show them on equal sheets with one recommended, and join the ones the person picks into one style. Holds a pattern generator that draws grounds from a part of the logo. Use after the study and before any brand book, or when a book is called dull, bare or too simple.
+description: Two picks by pictures before a brand book. First two or three directions on equal sheets, joined into one family when more than one is picked; then the material - backgrounds, patterns, ornaments and elements in families, each on the same real places in both themes. Holds a pattern generator and a builder of the page to pick from. Use after the study and before any page or book is drawn, when a book has too few patterns, or is called dull, bare or too simple.
 ---
 
 # Brand directions
 
-**Route:** brand-study → **brand-directions** → brandbook-build. No book before a pick: a book made earlier is made twice.
+**Route:** brand-study → **brand-directions**: directions → how they live together → **material** → brandbook-build. No page and no book before both picks: what is drawn earlier is drawn twice.
 
 ## 1. Two or three ideas
 
@@ -30,7 +30,7 @@ Vectors by hand (SVG, HTML, CSS). For grounds and patterns take **one part of th
 node scripts/pattern.mjs --shape part.svg --kind rows --angle -12 --cell 90 --room left --seed 4 --ink "#234" --ground "#fff" --accent "#c43" --out street.svg
 ```
 
-Kinds: `rows`, `scatter`, `field`, `wave`, `echo`, `tile` (without a seam). `--room` keeps a place free for words; the head of the file lists all parameters. The seed makes every page's drawing its own. It is a start: draw by hand what the idea needs and the generator does not know.
+Kinds: `rows`, `scatter`, `field`, `wave`, `echo`, `tile` (without a seam). `--room` keeps a place free for words; the head of the file lists all parameters. The seed makes every page's drawing its own. It is a start: draw by hand what the idea needs and the generator does not know. More kinds (hills, rings, steps, a band for edges and others) wait for section 6; on a sheet one drawing in real use is enough.
 
 Pictures from an image generator only as texture or mood, named as such: no words, logos, faces or marks of others in them. Fonts and pictures only with a licence that allows the use.
 
@@ -54,10 +54,28 @@ It happens more often than not. Then a second step before the book, with 2–3 *
 - **neighbours:** on one page some parts use one, some the other, and what makes them a family is shared: angle, thickness, corner, colours, type;
 - **passage:** in a few places one turns into the other.
 
-Never everything in one picture: joined signs fight, and the person sees it at once. Ask 2 looks like ask 1. The answer becomes the table «what to take, and when».
+**«Join them» means a family, never a collage.** Everything in one picture fights, and the person sees it at once. Each kind stays whole and simple, has its own places, and all share one grid, line, corner, palette and type. Ask 2 looks like ask 1. The answer becomes the table **«what where»**: you make → take → why. It opens the page of the next step and later the book.
+
+## 6. The material: families to pick from
+
+Now the stuff itself: backgrounds, patterns, ornaments, elements. A person who is no designer can say «this one» to a picture on their own page, and cannot say what is missing in a finished book. So this pick comes **before any page is drawn**: pages made earlier were all made again when the patterns changed.
+
+**How to make it, how many, the page, the ask: `references/material.md`. Read it before you draw.** In short:
+
+- **Four families, three to five drawings each, 12 to 16 in all**, out of the logo's parts, the person's own pieces and what the study taught. Draw more, throw the weak ones out yourself, and say which and why.
+- Every drawing on **the same real places**, light and dark, and in a customer's colour when the product shows one:
+  ```
+  node scripts/material.mjs new work/brand/material
+  node scripts/material.mjs work/brand/material work/brand/out     # → material.html and ask.json, checked
+  ```
+- **Ask 3: one ask, a question per family**, several may be picked, one recommended in each.
+- The picked ones as files for the book:
+  `node scripts/material.mjs take work/brand/material work/brand/book/files/patterns street doorplate`
+
+## When nothing fits
 
 Nothing picked, or «dull»: do not polish. Take the words, go back to the study's list of other brands, bring new ideas, and say what is kept so that the brand is still known.
 
-## 6. Keep the way
+## 7. Keep the way
 
-In `DIRECTIONS.md`: each direction, the picture, the person's words as written, the work item. The ones not picked are kept with why: the book takes them in as `variants`.
+In `DIRECTIONS.md`: each direction and each drawing of the material, the picture, the person's words as written, the work item. The ones not picked are kept with why: the book takes them in as `variants`.

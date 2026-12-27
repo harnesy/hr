@@ -16,6 +16,8 @@ Working sizes that fit most places today. Each network changes its own: before a
 | Slide | 1920×1080 | one thought | pattern on the title, section and end slides; text slides are quiet |
 | Letter header | 1200×300 shown at 600×150 | none, or a line that also stands in the letter | mail programs hide pictures: the letter works without it |
 | Avatar | 512×512 | none | the mark within the middle circle |
+| Browser tab | SVG, and PNG 16×16, 32×32, 48×48 | none | drawn for 16 px: fewer details, on a light and a dark bar |
+| Phone icon | 180×180 (Apple), 192×192 and 512×512 | none | filled ground without own round corners; the mark within the middle 80 %: the system cuts the rest |
 | Print | in mm, 3 mm bleed | | lines not under 0.25 mm; a test print before a run |
 
 Export each as SVG (words as text, so that they can be changed) and as PNG at its size:

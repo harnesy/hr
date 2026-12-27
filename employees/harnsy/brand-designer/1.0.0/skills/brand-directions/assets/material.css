@@ -1,0 +1,42 @@
+/* The page round the drawings is grey on purpose: only the drawings speak. Below it: a start for the places. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #ececec; color: #1a1a1a; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { margin: 0 0 10px; font-size: 38px; line-height: 1.15; } h2 { margin: 0 0 6px; font-size: 27px; line-height: 1.2; } h3 { margin: 0; font-size: 20px; line-height: 1.25; }
+section { margin-top: 52px; } p { margin: 0 0 8px; max-width: 78ch; } a { color: #1a1a1a; } ul { margin: 8px 0; padding-left: 22px; max-width: 80ch; }
+.m-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 24px; margin-top: 18px; }
+.m-card { padding: 20px; border-radius: 12px; background: #fff; } .m-card p { margin: 6px 0 0; font-size: 15px; }
+.m-card header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; } .m-card header div { flex: 1; } .m-card header p { margin: 2px 0 0; }
+.m-n { min-width: 34px; font-size: 27px; line-height: 1; }
+.m-chip { padding: 5px 11px; border-radius: 20px; background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+/* The first card place stands wide on top, the others share the row under it. */
+.m-shots { display: grid; gap: 10px; grid-template-columns: 2.6fr 1fr; align-items: start; margin-bottom: 12px; } .m-shots > :first-child { grid-column: 1 / -1; }
+.m-shots[data-n="2"] { grid-template-columns: 1fr; } .m-shots[data-n="4"] { grid-template-columns: 1.5fr 1.5fr 0.8fr; }
+.m-near { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; } .m-near > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; border-radius: 8px; box-shadow: 0 0 0 1px #0002; }
+.m-frame { position: relative; overflow: hidden; width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px #0002; }
+.m-bar { position: sticky; top: 0; z-index: 2; display: grid; gap: 8px; margin: 16px 0; padding: 12px; border-radius: 12px; background: #fff; } .m-bar div { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-bar button { min-height: 36px; padding: 0 12px; border: 1px solid #757575; border-radius: 8px; background: #fff; color: #1a1a1a; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+.m-bar button[aria-pressed="true"] { background: #1a1a1a; color: #fff; } .m-bar button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.m-stage { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(6, 1fr); gap: 20px; align-items: start; margin-top: 16px; } .m-stage figure { min-width: 0; margin: 0; } .m-stage figcaption { margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+.m-fig-wide { grid-column: span 4; } .m-fig-tall { grid-column: span 2; grid-row: span 2; }
+.m-wide { overflow-x: auto; margin-top: 12px; } table { border-collapse: collapse; width: 100%; background: #fff; font-size: 15px; } th, td { padding: 11px 14px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+.m-two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 760px) { main { padding: 24px 14px 60px; } .m-stage, .m-two { display: grid; grid-template-columns: minmax(0, 1fr); } .m-fig-wide, .m-fig-tall { grid-area: auto; } .m-bar { position: static; } h1 { font-size: 30px; } }
+/* Holes for the drawings */
+.m-place { position: relative; overflow: hidden; background: var(--brand-bg); color: var(--brand-text); font: 400 18px/1.5 var(--brand-font); }
+.m-hole { display: block; flex: none; width: var(--w); height: var(--h); overflow: hidden; color: var(--m-ink); } .m-hole > svg { display: block; width: 100%; height: 100%; }
+.m-logo { display: inline-block; line-height: 0; } .m-logo svg { height: var(--logo, 40px); width: auto; }
+.m-on-dark, .m-on-client, .m-place[data-theme="dark"] .m-on-light, .m-client .m-on-light { display: none; } .m-place[data-theme="dark"] .m-on-dark, .m-client .m-on-client { display: inline; }
+/* Parts of the places: replace them by the brand's own */
+.m-place h4 { margin: 0; font: 700 54px/1.08 var(--brand-font-head); } .m-place p { max-width: none; margin: 14px 0 0; color: var(--brand-text-2); }
+.p-btn { display: inline-flex; align-items: center; min-height: 46px; margin-top: 22px; padding: 0 22px; border-radius: var(--brand-radius); background: var(--brand-accent); color: var(--brand-on-accent); font-weight: 600; }
+.p-nav { display: flex; align-items: center; gap: 30px; padding: 22px 48px; } .p-nav .m-logo { margin-right: auto; }
+.p-hero { display: grid; grid-template-columns: 1fr 560px; gap: 20px; align-items: center; padding: 0 0 0 48px; }
+.p-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 22px 48px; } .p-points div, .p-menu > span { display: flex; align-items: center; gap: 14px; }
+.p-app { display: grid; grid-template-columns: 230px 1fr; height: 100%; } .p-menu { display: grid; align-content: start; gap: 6px; padding: 24px 16px; border-right: 1px solid var(--brand-line); background: var(--brand-bg-soft); --logo: 30px; } .p-menu .m-logo { margin: 0 0 20px 8px; }
+.p-menu > span { min-height: 44px; padding: 0 10px; border-radius: var(--brand-radius); font-size: 17px; } .p-menu .is-on { background: color-mix(in srgb, var(--brand-accent) 14%, var(--brand-surface)); font-weight: 600; }
+.p-page { display: flex; align-items: center; justify-content: space-between; padding-left: 28px; } .p-page h4 { font-size: 32px; } .p-table { margin: 20px 28px; border: 1px solid var(--brand-line); border-radius: var(--brand-radius-card); background: var(--brand-surface); }
+.p-table div { display: grid; grid-template-columns: 2fr 1.2fr 1fr; padding: 15px 20px; border-bottom: 1px solid var(--brand-line); } .p-table div:last-child { border: 0; } .p-table div:first-child { color: var(--brand-text-2); font-weight: 600; }
+.p-centre { display: grid; justify-items: center; align-content: center; text-align: center; height: 100%; } .p-over { position: relative; display: grid; place-items: center; } .p-over > * { grid-area: 1 / 1; } .p-over .m-mark { z-index: 1; }
+.p-pad { padding: 26px 24px; } .p-row { display: flex; align-items: center; gap: 16px; } .p-half { display: grid; grid-template-columns: 1fr 1fr; height: 100%; } .p-field { display: grid; gap: 6px; margin-top: 16px; font-size: 16px; font-weight: 600; } .p-field i { display: block; height: 46px; border: 1px solid var(--brand-line-strong); border-radius: var(--brand-radius); background: var(--brand-surface); }
+.p-foot { position: absolute; left: 0; bottom: 0; }
