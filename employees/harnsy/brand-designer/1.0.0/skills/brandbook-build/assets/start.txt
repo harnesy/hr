@@ -1,0 +1,224 @@
+@@ elements/fonts/style.css
+/* Styles of text that components share: name «fonts» in their "uses". */
+.b-text { font: 400 16px/1.55 var(--brand-font); color: var(--brand-text); }
+.b-h1 { margin: 0; font: 700 clamp(34px, 5vw, 60px)/1.08 var(--brand-font-head); color: var(--brand-text); }
+.b-h2 { margin: 0; font: 700 clamp(24px, 3vw, 32px)/1.2 var(--brand-font-head); color: var(--brand-text); }
+.b-lead { margin: 0; font: 400 19px/1.5 var(--brand-font); color: var(--brand-text-2); }
+@@ elements/fonts/text.html
+<h2 class="b-h2">[[A real heading]]</h2>
+<p class="b-lead">[[One line that says what it is about.]]</p>
+<p class="b-text">[[Two or three real sentences.]]</p>
+@@ elements/buttons/style.css
+/* States are real (:hover, :focus-visible, :disabled) and also classes (.is-hover, .is-focus), so that a still view shows them. */
+.b-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--brand-radius-button); font: 600 16px/1 var(--brand-font); cursor: pointer; text-decoration: none; }
+.b-btn-main { background: var(--brand-accent); color: var(--brand-on-accent); }
+.b-btn-main:hover, .b-btn-main.is-hover { background: color-mix(in srgb, var(--brand-accent) 86%, var(--brand-text)); }
+.b-btn-second { background: transparent; color: var(--brand-text); border-color: var(--brand-line-strong); }
+.b-btn-second:hover, .b-btn-second.is-hover { background: var(--brand-bg-soft); }
+.b-btn-quiet { background: transparent; color: var(--brand-link); padding: 0 12px; }
+.b-btn-quiet:hover, .b-btn-quiet.is-hover { text-decoration: underline; }
+.b-btn-danger { background: transparent; color: var(--brand-error); border-color: currentColor; }
+.b-btn:focus-visible, .b-btn.is-focus { outline: 3px solid var(--brand-focus); outline-offset: 2px; }
+.b-btn:disabled { background: var(--brand-bg-soft); color: var(--brand-text-3); border-color: var(--brand-line); cursor: not-allowed; }
+.b-spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: b-turn 0.9s linear infinite; }
+@keyframes b-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .b-spin { animation: none; } }
+.b-btn-small { min-height: 34px; padding: 0 14px; font-size: 14px; }
+@@ elements/buttons/main.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main">Main action</button></div>
+@@ elements/buttons/second.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-second">Second</button></div>
+@@ elements/buttons/quiet.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-quiet">Quiet</button></div>
+@@ elements/buttons/danger.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-danger">Delete</button></div>
+@@ elements/buttons/hover.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main is-hover">Main action</button></div>
+@@ elements/buttons/focus.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main is-focus">Main action</button></div>
+@@ elements/buttons/off.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main" disabled>Main action</button></div>
+@@ elements/buttons/busy.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main" aria-busy="true"><i class="b-spin"></i>Saving</button></div>
+@@ elements/buttons/small.html
+<div style="padding:6px"><button type="button" class="b-btn b-btn-main b-btn-small">Main action</button></div>
+@@ elements/links/style.css
+.b-link { color: var(--brand-link); text-decoration: underline; text-underline-offset: 3px; }
+.b-link:hover, .b-link.is-hover { text-decoration-thickness: 2px; }
+.b-link:focus-visible, .b-link.is-focus { outline: 2px solid var(--brand-focus); outline-offset: 2px; }
+@@ elements/links/text.html
+<div style="padding:6px"><p class="b-text" style="margin:0">A sentence with <a class="b-link" href="#">a link</a> in it.</p></div>
+@@ elements/links/focus.html
+<div style="padding:6px"><a class="b-link is-focus" href="#">a link</a></div>
+@@ elements/tabs/style.css
+.b-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--brand-line); overflow-x: auto; }
+.b-tabs button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--brand-text-2); font: 600 15px/1 var(--brand-font); white-space: nowrap; }
+.b-tabs [aria-selected="true"] { color: var(--brand-text); border-bottom-color: var(--brand-accent); }
+@@ elements/tabs/main.html
+<div class="b-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Open</button><button type="button" role="tab" aria-selected="false">Done</button><button type="button" role="tab" aria-selected="false">All</button></div>
+@@ elements/header/style.css
+.b-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--brand-line); background: var(--brand-bg); color: var(--brand-text); font: 500 15px/1.3 var(--brand-font); }
+.b-head a { color: inherit; text-decoration: none; } .b-head a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: var(--brand-accent); }
+.b-head .b-btn { margin-left: auto; }
+@@ elements/header/page.html
+<header class="b-head"><strong>[[logo, a picture for each theme]]</strong><a href="#" aria-current="page">Here</a><a href="#">Prices</a><a href="#">Help</a><button type="button" class="b-btn b-btn-main">Start</button></header>
+@@ elements/footer/style.css
+.b-foot { display: flex; gap: 24px; flex-wrap: wrap; padding: 24px 20px; border-top: 1px solid var(--brand-line); background: var(--brand-bg-soft); color: var(--brand-text-2); font: 400 15px/1.6 var(--brand-font); }
+@@ elements/footer/page.html
+<footer class="b-foot"><span>[[logo]]</span><span>Contacts</span><span>Terms</span></footer>
+@@ elements/fields/style.css
+.b-field { display: grid; gap: 6px; font: 400 16px/1.4 var(--brand-font); color: var(--brand-text); }
+.b-field > span { font-weight: 600; font-size: 15px; }
+.b-field input, .b-field textarea, .b-field select { min-height: 44px; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--brand-line-strong); border-radius: var(--brand-radius); background: var(--brand-surface); color: var(--brand-text); font: inherit; }
+.b-field input:focus-visible, .b-field textarea:focus-visible, .b-field select:focus-visible, .b-field .is-focus { outline: 3px solid var(--brand-focus); outline-offset: 1px; }
+.b-field ::placeholder { color: var(--brand-text-3); opacity: 1; }
+.b-field :disabled { background: var(--brand-bg-soft); color: var(--brand-text-3); }
+.b-field small { font-size: 14px; color: var(--brand-text-2); }
+.b-field.is-error input { border-color: var(--brand-error); }
+.b-field.is-error small { color: var(--brand-error); }
+.b-field-small input { min-height: 34px; padding: 6px 10px; font-size: 14px; }
+@@ elements/fields/rest.html
+<div style="padding:6px"><label class="b-field"><span>Name</span><input placeholder="As in the contract"><small>We show it on the invoice</small></label></div>
+@@ elements/fields/focus.html
+<div style="padding:6px"><label class="b-field"><span>Name</span><input class="is-focus" value="Text"></label></div>
+@@ elements/fields/error.html
+<div style="padding:6px"><label class="b-field is-error"><span>E-mail</span><input value="name@" aria-invalid="true"><small>The address has no domain. Example: name@example.com</small></label></div>
+@@ elements/fields/select.html
+<div style="padding:6px"><label class="b-field"><span>Choice</span><select><option>First</option><option>Second</option></select></label></div>
+@@ elements/fields/area.html
+<div style="padding:6px"><label class="b-field"><span>Message</span><textarea rows="3">Two lines of text.</textarea></label></div>
+@@ elements/fields/off.html
+<div style="padding:6px"><label class="b-field"><span>Name</span><input value="Cannot be changed" disabled></label></div>
+@@ elements/fields/small.html
+<div style="padding:6px"><label class="b-field b-field-small"><span>Name</span><input value="Text"></label></div>
+@@ elements/choices/style.css
+.b-check { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font: 400 16px/1.4 var(--brand-font); color: var(--brand-text); }
+.b-check input { appearance: none; flex: none; margin: 0; width: 22px; height: 22px; border: 2px solid var(--brand-line-strong); border-radius: 5px; background: var(--brand-surface); display: grid; place-items: center; }
+.b-check input[type="radio"] { border-radius: 50%; }
+.b-check input:checked { background: var(--brand-accent); border-color: var(--brand-accent); }
+.b-check input:checked::after { content: ""; width: 10px; height: 5px; border: solid var(--brand-on-accent); border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.b-check input[type="radio"]:checked::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--brand-on-accent); transform: none; }
+.b-check input[role="switch"] { width: 42px; height: 24px; border-radius: 12px; justify-items: start; padding: 0 3px; }
+.b-check input[role="switch"]::after { content: ""; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--brand-line-strong); transform: none; }
+.b-check input[role="switch"]:checked { justify-items: end; }
+.b-check input[role="switch"]:checked::after { width: 14px; height: 14px; border: 0; background: var(--brand-on-accent); transform: none; }
+.b-check input:focus-visible, .b-check input.is-focus { outline: 3px solid var(--brand-focus); outline-offset: 2px; }
+.b-check input:disabled, .b-check input:disabled + span { opacity: 0.55; }
+@@ elements/choices/checkbox.html
+<div style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:6px"><label class="b-check"><input type="checkbox"><span>Off</span></label><label class="b-check"><input type="checkbox" checked><span>On</span></label><label class="b-check"><input type="checkbox" class="is-focus"><span>Focus</span></label><label class="b-check"><input type="checkbox" checked disabled><span>Locked</span></label></div>
+@@ elements/choices/radio.html
+<div style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:6px"><label class="b-check"><input type="radio" name="r" checked><span>This one</span></label><label class="b-check"><input type="radio" name="r"><span>That one</span></label></div>
+@@ elements/choices/switch.html
+<div style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:6px"><label class="b-check"><input type="checkbox" role="switch"><span>Off</span></label><label class="b-check"><input type="checkbox" role="switch" checked><span>On</span></label></div>
+@@ elements/cards/style.css
+.b-card { padding: 20px; border: 1px solid var(--brand-line); border-radius: var(--brand-radius-card); background: var(--brand-surface); color: var(--brand-text); font: 400 16px/1.5 var(--brand-font); }
+.b-card h4 { margin: 0 0 6px; font: 700 19px/1.25 var(--brand-font-head); }
+.b-card p { margin: 0 0 14px; color: var(--brand-text-2); }
+@@ elements/cards/main.html
+<article class="b-card"><h4>A card with one thought</h4><p>Two lines that say what is behind it and why to open it.</p><button type="button" class="b-btn b-btn-second">Open</button></article>
+@@ elements/table/style.css
+.b-table { width: 100%; border-collapse: collapse; font: 400 15px/1.4 var(--brand-font); color: var(--brand-text); }
+.b-table th { text-align: left; font-weight: 600; color: var(--brand-text-2); }
+.b-table th, .b-table td { padding: 12px; border-bottom: 1px solid var(--brand-line); }
+.b-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.b-table tr.is-hover td { background: var(--brand-bg-soft); }
+.b-table tr[aria-selected="true"] td { background: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-surface)); }
+.b-table tr.is-unread td { font-weight: 700; }
+.b-table tr.is-unread td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--brand-accent); }
+.b-table-wide { overflow-x: auto; }
+@@ elements/table/main.html
+<div class="b-table-wide"><table class="b-table"><thead><tr><th>Name</th><th>State</th><th class="num">Sum</th></tr></thead><tbody>
+<tr><td>Plain row</td><td><span class="b-tag b-tag-ok">Paid</span></td><td class="num">120.00</td></tr>
+<tr class="is-hover"><td>Under the pointer</td><td><span class="b-tag b-tag-warn">Due</span></td><td class="num">1,480.50</td></tr>
+<tr aria-selected="true"><td>Chosen, <a class="b-link" href="#">a link</a></td><td><span class="b-tag">Draft</span></td><td class="num">64.00</td></tr>
+<tr class="is-unread"><td>Not read yet</td><td><span class="b-tag b-tag-error">Late</span></td><td class="num">310.00</td></tr>
+<tr class="is-unread" aria-selected="true"><td>Not read, chosen</td><td><span class="b-tag">Draft</span></td><td class="num">88.00</td></tr>
+</tbody></table></div>
+@@ elements/tags/style.css
+.b-tag { white-space: nowrap; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid var(--brand-line-strong); border-radius: 13px; font: 600 13px/1 var(--brand-font); color: var(--brand-text-2); }
+.b-tag-ok { color: var(--brand-ok); border-color: currentColor; }
+.b-tag-warn { color: var(--brand-warn); border-color: currentColor; }
+.b-tag-error { color: var(--brand-error); border-color: currentColor; }
+@@ elements/tags/plain.html
+<div style="padding:6px"><span class="b-tag">Plain</span></div>
+@@ elements/tags/ok.html
+<div style="padding:6px"><span class="b-tag b-tag-ok">Good</span></div>
+@@ elements/tags/warn.html
+<div style="padding:6px"><span class="b-tag b-tag-warn">Soon</span></div>
+@@ elements/tags/error.html
+<div style="padding:6px"><span class="b-tag b-tag-error">Late</span></div>
+@@ elements/chart/style.css
+.b-chart { display: flex; gap: 4%; align-items: end; min-height: 210px; font: 400 14px/1.4 var(--brand-font); color: var(--brand-text-2); text-align: center; }
+.b-chart > div { flex: 1; min-width: 0; }
+.b-chart i { display: block; margin-bottom: 6px; border-radius: 3px 3px 0 0; }
+@@ elements/chart/bars.html
+<div class="b-chart" role="img" aria-label="A sample of six bars"><div><i style="height:60px;background:var(--brand-chart-1)"></i><span>Mon</span></div><div><i style="height:90px;background:var(--brand-chart-2)"></i><span>Tue</span></div><div><i style="height:70px;background:var(--brand-chart-3)"></i><span>Wed</span></div><div><i style="height:120px;background:var(--brand-chart-4)"></i><span>Thu</span></div><div><i style="height:150px;background:var(--brand-chart-5)"></i><span>Fri</span></div><div><i style="height:180px;background:var(--brand-chart-6)"></i><span>Sat</span></div></div>
+@@ elements/notices/style.css
+.b-note { padding: 14px 16px; border: 1px solid var(--note); border-radius: var(--brand-radius); background: color-mix(in srgb, var(--note) 8%, var(--brand-surface)); color: var(--brand-text); font: 400 15px/1.5 var(--brand-font); }
+.b-note strong { color: var(--note); }
+.b-note-ok { --note: var(--brand-ok); } .b-note-warn { --note: var(--brand-warn); }
+.b-note-error { --note: var(--brand-error); } .b-note-info { --note: var(--brand-info); }
+@@ elements/notices/info.html
+<div class="b-note b-note-info"><strong>Good to know.</strong> One sentence.</div>
+@@ elements/notices/ok.html
+<div class="b-note b-note-ok"><strong>Saved.</strong> What happens next.</div>
+@@ elements/notices/warn.html
+<div class="b-note b-note-warn"><strong>Look here.</strong> What to check.</div>
+@@ elements/notices/error.html
+<div class="b-note b-note-error"><strong>Not sent.</strong> What to do now.</div>
+@@ elements/dialog/style.css
+.b-dialog { max-width: 420px; padding: 24px; border: 1px solid var(--brand-line); border-radius: var(--brand-radius-card); background: var(--brand-surface); color: var(--brand-text); font: 400 16px/1.5 var(--brand-font); box-shadow: 0 12px 40px rgb(0 0 0 / 0.18); }
+.b-dialog h4 { margin: 0 0 8px; font: 700 20px/1.25 var(--brand-font-head); }
+.b-dialog-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@@ elements/dialog/main.html
+<div style="padding:16px"><div class="b-dialog" role="dialog" aria-label="Delete the draft?"><h4>Delete the draft?</h4><p>It cannot be brought back.</p><div class="b-dialog-row"><button type="button" class="b-btn b-btn-danger">Delete</button><button type="button" class="b-btn b-btn-quiet">Keep it</button></div></div></div>
+@@ elements/empty/style.css
+.b-empty { padding: 40px 20px; text-align: center; border: 1px dashed var(--brand-line-strong); border-radius: var(--brand-radius-card); color: var(--brand-text-2); font: 400 16px/1.5 var(--brand-font); }
+.b-empty h4 { margin: 0 0 4px; color: var(--brand-text); font: 700 19px/1.3 var(--brand-font-head); }
+@@ elements/empty/main.html
+<div class="b-empty"><h4>No orders yet</h4><p>The first one appears here.</p><button type="button" class="b-btn b-btn-main">Make an order</button></div>
+@@ elements/loading/style.css
+.b-progress { height: 8px; border-radius: 4px; background: var(--brand-line); overflow: hidden; }
+.b-progress i { display: block; height: 100%; background: var(--brand-accent); }
+.b-bone { height: 14px; border-radius: 4px; background: var(--brand-line); }
+.b-bones { display: grid; gap: 10px; }
+@@ elements/loading/progress.html
+<div class="b-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Upload"><i style="width:60%"></i></div>
+@@ elements/loading/bones.html
+<div class="b-bones" aria-hidden="true"><div class="b-bone" style="width:60%"></div><div class="b-bone"></div><div class="b-bone" style="width:80%"></div></div>
+@@ elements/code/style.css
+.b-code { margin: 0; padding: 16px; border-radius: var(--brand-radius); background: var(--brand-bg-soft); color: var(--brand-text); font: 400 14px/1.6 var(--brand-font-mono); overflow-x: auto; }
+@@ elements/code/main.html
+<pre class="b-code"><code>command --option value</code></pre>
+@@ elements/quote/style.css
+.b-quote { margin: 0; padding: 0; color: var(--brand-text); font: 500 22px/1.4 var(--brand-font-head); }
+.b-quote footer { margin-top: 10px; color: var(--brand-text-2); font: 400 15px/1.4 var(--brand-font); }
+@@ elements/quote/main.html
+<blockquote class="b-quote">One real sentence somebody said.<footer>Name, what they do</footer></blockquote>
+@@ elements/hero/style.css
+.s-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; min-height: 600px; padding: 48px 72px; box-sizing: border-box; background: var(--brand-bg); }
+.s-hero > div { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+.s-art { align-self: stretch; min-height: 240px; border-radius: var(--brand-radius-card); background: var(--brand-bg-soft); }
+@media (max-width: 800px) { .s-hero { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 28px 20px; } }
+@@ elements/hero/screen.html
+<section class="s-hero"><div><h1 class="b-h1">[[The real headline]]</h1><p class="b-lead">[[One line.]]</p><button type="button" class="b-btn b-btn-main">[[Main action]]</button></div><div class="s-art">[[The drawing, or a real shot of the product: two pictures, one hidden by data-theme]]</div></section>
+@@ elements/hero-calm/style.css
+.s-calm { display: grid; gap: 20px; justify-items: center; padding: 96px 24px; text-align: center; background: var(--brand-bg-soft); }
+.s-calm > * { max-width: 24ch; }
+.s-calm > p { max-width: 52ch; }
+@@ elements/hero-calm/screen.html
+<section class="s-calm"><h1 class="b-h1">[[The real headline]]</h1><p class="b-lead">[[One line.]]</p><button type="button" class="b-btn b-btn-main">[[Main action]]</button></section>
+@@ elements/product-page/style.css
+.s-app { display: grid; grid-template-columns: 240px 1fr; min-height: 640px; background: var(--brand-bg); color: var(--brand-text); font: 400 15px/1.4 var(--brand-font); }
+.s-side { padding: 20px 12px; border-right: 1px solid var(--brand-line); background: var(--brand-bg-soft); }
+.s-side a { display: flex; gap: 10px; align-items: center; min-height: 40px; padding: 0 10px; border-radius: var(--brand-radius); color: inherit; text-decoration: none; }
+.s-side a[aria-current] { background: var(--brand-surface); font-weight: 600; }
+.s-main { display: grid; gap: 20px; align-content: start; min-width: 0; padding: 28px 32px; }
+@media (max-width: 800px) { .s-app { grid-template-columns: 1fr; } .s-side { display: flex; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--brand-line); } .s-side a { flex: none; } .s-main { padding: 20px 16px; } }
+@@ elements/product-page/screen.html
+<div class="s-app"><nav class="s-side"><a href="#" aria-current="page">[[sign]] [[Section]]</a><a href="#">[[sign]] [[Section]]</a></nav><main class="s-main"><h2 class="b-h2">[[Section]]</h2>
+<div class="b-table-wide"><table class="b-table"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody><tr><td>[[A real row]]</td><td><span class="b-tag b-tag-ok">Paid</span></td></tr></tbody></table></div></main></div>
+@@ elements/sign-in/style.css
+.s-in { display: grid; gap: 18px; max-width: 400px; margin: 0 auto; padding: 56px 20px; }
+@@ elements/sign-in/screen.html
+<form class="s-in"><h1 class="b-h2">Sign in</h1><label class="b-field"><span>E-mail</span><input type="email"></label><label class="b-field"><span>Password</span><input type="password"></label><button type="button" class="b-btn b-btn-main">Sign in</button></form>

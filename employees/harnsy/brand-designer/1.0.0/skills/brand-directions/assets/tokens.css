@@ -1,0 +1,59 @@
+/* The brand's variables. The --brand-… names are the same in every book, so any page can take any book.
+   The light theme in :root, the dark one below. Own variables of the brand (--x-…) stand beside them, never in their place.
+   Every value here is a grey placeholder: replace it by the picked direction. A font: @font-face with url(fonts/…), its licence text beside it.
+   build.mjs new --look of the skill brandbook-build takes all of this into the book. */
+:root, [data-theme="light"] {
+  --brand-bg: #ffffff;
+  --brand-bg-soft: #f4f4f4;
+  --brand-surface: #ffffff;
+  --brand-text: #1a1a1a;
+  --brand-text-2: #474747;
+  --brand-text-3: #666666;
+  --brand-link: #333333;
+  --brand-line: #dedede;
+  --brand-line-strong: #8a8a8a;
+  --brand-focus: #333333;
+  --brand-accent: #333333;
+  --brand-on-accent: #ffffff;
+  --brand-ok: #1d6b34;
+  --brand-warn: #7d5200;
+  --brand-error: #b3261e;
+  --brand-info: #1f5a96;
+  --brand-chart-1: #333333;
+  --brand-chart-2: #5c5c5c;
+  --brand-chart-3: #1f5a96;
+  --brand-chart-4: #1d6b34;
+  --brand-chart-5: #7d5200;
+  --brand-chart-6: #7a3b7a;
+  --brand-font: system-ui, sans-serif;
+  --brand-font-head: var(--brand-font);
+  --brand-font-mono: ui-monospace, monospace;
+  --brand-radius: 6px;
+  --brand-radius-button: 6px;
+  --brand-radius-card: 10px;
+  --brand-gap: 16px;
+}
+[data-theme="dark"] {
+  --brand-bg: #141414;
+  --brand-bg-soft: #1c1c1c;
+  --brand-surface: #222222;
+  --brand-text: #f2f2f2;
+  --brand-text-2: #c9c9c9;
+  --brand-text-3: #a3a3a3;
+  --brand-link: #e0e0e0;
+  --brand-line: #383838;
+  --brand-line-strong: #7a7a7a;
+  --brand-focus: #e0e0e0;
+  --brand-accent: #e6e6e6;
+  --brand-on-accent: #1a1a1a;
+  --brand-ok: #7cc991;
+  --brand-warn: #e3b25a;
+  --brand-error: #f59c94;
+  --brand-info: #8fbdf0;
+  --brand-chart-1: #e6e6e6;
+  --brand-chart-2: #a8a8a8;
+  --brand-chart-3: #8fbdf0;
+  --brand-chart-4: #7cc991;
+  --brand-chart-5: #e3b25a;
+  --brand-chart-6: #d49ad4;
+}
