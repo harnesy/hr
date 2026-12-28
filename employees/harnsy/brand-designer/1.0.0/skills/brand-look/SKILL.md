@@ -61,7 +61,7 @@ Open the pictures with your program's way of reading images. Scale large ones to
 3. **The first screen** at 1024 and 1280, not only at 1440: that is where words meet the drawing.
 4. **One hand.** Put three pieces from different sections side by side. Same line, corner, colours? One lead per picture?
 5. **Not read as something else.** Turn it, look from afar: a butterfly, a flag, a letter, another brand?
-6. **Alike.** Ten cards with one drawing are dull: other seeds, other crops.
+6. **Alike.** Ten cards with one drawing are dull: another arrangement, another crop.
 7. **Dark theme** is its own design: no dark logo on a dark ground, no shadows doing the work of borders.
 8. **Dull.** Hide the logo again. Is it still theirs?
 

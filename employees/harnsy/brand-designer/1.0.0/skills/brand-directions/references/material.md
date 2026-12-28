@@ -4,12 +4,12 @@ Before you begin: a direction is picked, `STUDY.md` has the examples of others, 
 
 ## The families
 
-| Family | What it does | Hole in a place | Where it comes from |
-|---|---|---|---|
-| **Backgrounds** | quiet, large, fill a place and leave the words alone | `ground` | a big crop of one part of the logo, soft layers, faint lines |
-| **Patterns** | loud, repeat, are known from afar | `ground` | the logo's part in rows or growing; its outlines; lines that run and turn |
-| **Ornaments** | edges, dividers, frames, the foot of a page | `edge` | one row of the part; the part cut out of a band |
-| **Elements** | plates for signs, numbers of steps, points of a list, states | `mark` | the outline of the part as a frame; the thickness of its line |
+| Family | What it does | Where it comes from |
+|---|---|---|
+| **Backgrounds** | quiet, large, fill a place and leave the words alone | a big crop of one part of the logo, soft layers, faint lines |
+| **Patterns** | loud, repeat, are known from afar | the logo's part in rows or growing; its outlines; lines that run and turn |
+| **Ornaments** | edges, dividers, frames, the foot of a page | one row of the part; the part cut out of a band |
+| **Elements** | plates for signs, numbers of steps, points of a list, states | the outline of the part as a frame; the thickness of its line |
 
 These four are the start. A brand with much to say in patterns may split them (lines, from the sign, relief, rhythm) and give ornaments and elements one family together. Never more than four: an ask holds four questions, and a person holds no more either.
 
@@ -31,41 +31,42 @@ When two directions were joined, each keeps its own drawings. **A drawing that c
 
 ## The places
 
-`material.mjs new` gives eight: first screen of the site, inside the product, phone, nothing here yet, sign-in, slide, post, small sizes. Replace the words by the brand's real ones, and the layout by its real screens; throw out a place the brand does not have and add one it lives by. For every drawing they are the same: so the eye compares the drawing, not the layout. Two to four of them have `card`: these stand on the picture of each drawing; take a light one, a dark one and the phone.
+Take them from the brand's own list, the «yes» lines of the table in `STUDY.md`: for a product on a screen the first screen of the site, the inside of the product, the phone, «nothing here yet», sign-in, a slide, a post, small sizes; for a workshop its door, a box, a tag, an invoice. With the brand's real words and its real layouts. A family stands where it has work: an edge on an invoice, a sign on a tag. **Within a family the places are the same for all drawings:** so the eye compares the drawing, not the layout. Two to four places are enough for each drawing, a light and a dark one among them.
 
-- Words never lie on a drawing: a hole for a drawing has its own room beside them.
+- Words never lie on a drawing: a drawing has its own room beside them.
 - Under tables, forms and long text there is nothing. Inside the product the brand lives in signs, edges, headers and empty places. A brand that is «not to be seen in the product» was forgotten here.
-- `client` in `material.json` is the colour and the logo of a customer whose product page is branded; `null` when there is no such thing.
+- Where the product shows a customer's own colour and logo, one of the places shows them too.
 
 ## The drawings
 
-`recipe` is a line for `pattern.mjs`, drawn anew for the size of each place, so nothing is stretched. By hand: `file`, `files` (one per sign or per place), `repeat` (a piece set along an edge); colours are `var(--m-ink)`, `var(--m-accent)`, `var(--m-ground)`. The heads of both scripts list everything.
+By hand, as SVG, out of the brand's own idea: those are the ones people remember. A drawing is made for the size of each place, never stretched. In a page its colours are `var(--brand-…)`; as a file it has them written in, one file per theme, with `xmlns`, width, height and `viewBox`, else it stays empty as a picture. Many of one part may be set by a few lines of your own script; keep it with the drawing.
 
 | Kind | Looks like | Take care |
 |---|---|---|
-| `rows`, `scatter`, `field`, `grain`, `tile` | many of the part: in rows, loose, turned, growing, even | under about 160 px wide it is only texture |
-| `echo`, `rings` | outlines round one thing | needs height; one per picture |
-| `wave`, `zigzag`, `steps`, `strings`, `signal` | lines; `--lines 5` a bundle with air round it | everybody has waves: only when a line means something here |
-| `maze` | one tile, turned at random | needs the logo near |
-| `bars` | columns | looks like a chart beside real charts |
-| `hills` | soft layers from the bottom | says «land»; not for everybody |
-| `band` | one row for an edge, `--flip 1` turns every second | under 16 px high it closes up |
-
-The generator gives a third of what you need. The drawings people remember are done by hand out of the brand's own idea.
+| rows, loose, a field, an even tile | many of the part: in rows, loose, turned, growing, even | under about 160 px wide it is only texture |
+| echo, rings | outlines round one thing | needs height; one per picture |
+| waves, zigzag, steps, strings | lines, many or a bundle with air round it | everybody has waves: only when a line means something here |
+| maze | one tile, turned at random | needs the logo near |
+| bars | columns | looks like a chart beside real charts |
+| hills | soft layers from the bottom | says «land»; not for everybody |
+| band | one row for an edge, every second one turned or not | under 16 px high it closes up |
 
 ## The page and its pictures
 
+One page, `work/brand/out/material.html`, that loads nothing from outside: the families one after another, a card per drawing with its number, name, its places, what it is good for and its weak place; the recommended one marked. A card carries `data-piece="<name>"`: by it the look script takes its picture. At the end the table «what goes where» and the ones thrown out.
+
 ```
-node scripts/material.mjs work/brand/material work/brand/out
 node <brand-look>/scripts/look.mjs work/brand/out/material.html look --widths 390,1440 --themes light --full
 node <brand-look>/scripts/look.mjs work/brand/out/material.html cards --widths 760 --themes light --max 0 --piece street --piece doorplate   # the picture of each option
 ```
 
-The script stops at: more than sixteen or more than five in a family, no recommended one or two of them, a drawing without a weak place, a place where a family cannot be seen, an empty table «what where», words not filled in. Then look yourself, at every drawing in every place, in both themes and in the customer's colour: press through the page once.
+Then look yourself, at every drawing in every place, in both themes and in the customer's colour.
+
+**Before the ask:** 12 to 16 drawings in at most four families; one recommended in each; every drawing with its weak place; within a family the same places for all, taken from the brand's own list of places; light and dark for each, or a line why not; the table «what goes where» filled for the recommended ones; the ones thrown out, with the reason.
 
 ## The ask
 
-`ask.json` holds the questions and options. In harnsy: attach the page and the pictures to the work item, put the number of each picture's attachment in place of its name in `image`, the number of the page into `attachment`, and send it as **one ask**. Elsewhere: the page, and one message with the four questions.
+In harnsy: attach the page and the pictures to the work item and send **one ask**, a question per family, `multiple` on each, the picture of each drawing as the `image` of its option, the page as `attachment`. When the lead asks for you, the hand-over says so: «one ask, several may be picked, a picture on each option». Elsewhere: the page, and one message with the four questions.
 
 So that it does not tire:
 
@@ -80,6 +81,6 @@ The recommended one is not always taken. Go with the pick; if something does not
 ## After the pick
 
 1. Write the table «what where» anew, with the picked ones only: every place of the study has a line, also the ones with «nothing».
-2. `build.mjs new … --look` of brandbook-build makes the book folder with the variables and fonts of `tokens.css`; then `material.mjs take` writes the picked ones into its `files/patterns/` as SVG files, light and dark, with `recipes.txt`.
+2. `build.mjs new … --look` of brandbook-build makes the book folder with the variables and fonts of `tokens.css`; then put the picked ones into its `files/patterns/` as SVG files, light and dark.
 3. The ones not picked go into the book as `variants`: a PNG of each in `files/variants/`, why, and the item.
 4. Now draw pages.

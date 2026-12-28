@@ -1,6 +1,6 @@
 ---
 name: brand-directions
-description: Two picks by pictures before a brand book. First two or three directions on equal sheets, joined into one family when more than one is picked; then the material - backgrounds, patterns, ornaments and elements in families, each on the same real places in both themes. Holds a pattern generator and a builder of the page to pick from. Use after the study and before any page or book is drawn, when a book has too few patterns, or is called dull, bare or too simple.
+description: Two picks by pictures before a brand book. First two or three directions on equal sheets, joined into one family when more than one is picked; then the material - backgrounds, patterns, ornaments and elements in families, each on the same real places in both themes. Holds an empty sheet and the list to go through before the ask. Use after the study and before any page or book is drawn, when a book has too few patterns, or is called dull, bare or too simple.
 ---
 
 # Brand directions
@@ -24,27 +24,21 @@ Let the three be far apart: one close to today, one bolder than the person would
 
 ## 2. Draw
 
-Vectors by hand (SVG, HTML, CSS). For grounds and patterns take **one part of the logo** as a small SVG and use the generator:
-
-```
-node scripts/pattern.mjs --shape part.svg --kind rows --angle -12 --cell 90 --room left --seed 4 --ink "#234" --ground "#fff" --accent "#c43" --out street.svg
-```
-
-Kinds: `rows`, `scatter`, `field`, `wave`, `echo`, `tile` (without a seam). `--room` keeps a place free for words; the head of the file lists all parameters. The seed makes every page's drawing its own. It is a start: draw by hand what the idea needs and the generator does not know. More kinds (hills, rings, steps, a band for edges and others) wait for section 6; on a sheet one drawing in real use is enough.
+Vectors by hand (SVG, HTML, CSS). For grounds and patterns take **one part of the logo** and see what it can do: stand in rows, grow, turn, repeat its outline. Every drawing keeps a place free for words. More kinds wait for section 6; on a sheet one drawing in real use is enough.
 
 Pictures from an image generator only as texture or mood, named as such: no words, logos, faces or marks of others in them. Fonts and pictures only with a licence that allows the use.
 
 ## 3. One sheet per direction
 
 Copy `assets/sheet.html` once per direction. The same places in the same order, the brand's real words, true facts only:
-first screen, phone in the dark theme, a loud and a calm post, a slide or cover, a strip of components in both themes, the logo on light and dark, small sizes. Beside them: what stays, what changes, **the weak place, honestly**.
+first screen, phone in the dark theme, a loud and a calm post, a slide or cover, a strip of components in both themes, the logo on light and dark, small sizes. A part that is left out is named on the sheet with the reason. Beside them: what stays, what changes, **the weak place, honestly**.
 
 Make the picture and look at it yourself before anyone else does:
 `node <brand-look>/scripts/look.mjs sheet-1.html out --full --widths 1600 --themes light --max 1600`
 
 ## 4. Ask 1: which way
 
-One question, the sheets as pictures on the options (one picture per option), **several may be picked**, one recommended with one line why, own words always possible. In harnsy this is an ask on the work item with an `image` per option; elsewhere, the pictures side by side in one message. Plain words in the person's language, no terms.
+One question, the sheets as pictures on the options (one picture per option), **several may be picked**, one recommended with one line why, own words always possible. In harnsy this is an ask on the work item with an `image` per option; elsewhere, the pictures side by side in one message. When the lead asks for you, the hand-over says: «one ask, several may be picked, a picture on each option»; options on a submitted item let the person press only one. Plain words in the person's language, no terms.
 
 ## 5. More than one picked
 
@@ -63,14 +57,10 @@ Now the stuff itself: backgrounds, patterns, ornaments, elements. A person who i
 **How to make it, how many, the page, the ask: `references/material.md`. Read it before you draw.** In short:
 
 - **Four families, three to five drawings each, 12 to 16 in all**, out of the logo's parts, the person's own pieces and what the study taught. Draw more, throw the weak ones out yourself, and say which and why.
-- Every drawing on **the same real places**, light and dark, and in a customer's colour when the product shows one:
-  ```
-  node scripts/material.mjs new work/brand/material
-  node scripts/material.mjs work/brand/material work/brand/out     # → material.html and ask.json, checked
-  ```
+- Every drawing on **the same real places**, light and dark, and in a customer's colour when the product shows one. The colours and fonts of the picked direction stand in `work/brand/material/tokens.css`, a copy of `assets/tokens.css`, font files in `fonts/` beside it: the book takes its look from there.
+- **Before the ask** the list at the end of «The page» in `references/material.md`, line by line.
 - **Ask 3: one ask, a question per family**, several may be picked, one recommended in each.
-- The picked ones as files for the book, once `build.mjs new` of brandbook-build has made its folder:
-  `node scripts/material.mjs take work/brand/material work/brand/book/files/patterns street doorplate`
+- The picked ones go into the book as SVG files, light and dark.
 
 ## When nothing fits
 

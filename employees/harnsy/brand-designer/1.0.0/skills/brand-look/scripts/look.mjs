@@ -66,7 +66,8 @@ if (!flags.has('export')) fs.mkdirSync(out, { recursive: true });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-look-'));
 const args = ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
   '--hide-scrollbars', '--mute-audio', '--disable-extensions', '--force-color-profile=srgb', '--disable-background-networking', '--disable-component-update',
-  '--disable-sync', '--disable-default-apps', '--disable-domain-reliability', '--no-pings', 'about:blank'];
+  '--disable-sync', '--disable-default-apps', '--disable-domain-reliability', '--no-pings',
+  '--disable-gpu', '--disable-dev-shm-usage', 'about:blank']; // the last two: a container has no graphics card and a small /dev/shm
 // Requests are stopped one by one below; this closes the ways that do not pass there (sockets, workers, early connections).
 if (!flags.has('allow-net')) args.unshift(`--host-resolver-rules=MAP * ~NOTFOUND${address ? `, EXCLUDE ${new URL(url).hostname}` : ''}`, ...(address ? [] : ['--no-proxy-server']), '--webrtc-ip-handling-policy=disable_non_proxied_udp', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp');
 if (root) args.unshift('--no-sandbox'); // a container run as root cannot start it otherwise
