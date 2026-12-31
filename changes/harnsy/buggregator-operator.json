@@ -1,4 +1,11 @@
 {
+  "1.11.0": [
+    "Follows Buggregator 2.24.0 and uses Docker tag 2.24.0; connects Claude Code or Codex with one command to /mcp, no setup and no restart.",
+    "Tells you before the start that agents can now connect by default, and offers read-only, a token or off.",
+    "Shows a test or linter run as one card, and turns ready plugins on or off on your OK; says first if Docker would lose them.",
+    "Mocks Stripe, OpenAI, PayPal, Twilio, GitHub and others by name, only the methods your app calls, and removes the rules afterwards.",
+    "Goes through the update with you first: agent access, plugins, webhooks that now count as failed, the image's non-root user."
+  ],
   "1.10.0": [
     "Follows Buggregator 2.23.0 and uses Docker tag 2.23.0; pins the new OpenTelemetry ports 4317 and 4318 to your machine or turns them off.",
     "Reads test mail, HTTP requests, SMS and your app's calls to language models over MCP, and shows what else happened around one failure.",

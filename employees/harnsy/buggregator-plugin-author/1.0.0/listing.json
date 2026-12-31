@@ -1,0 +1,14 @@
+{
+  "title": "Buggregator plugin author",
+  "tags": [
+    "buggregator",
+    "plugins",
+    "webhooks",
+    "test reports",
+    "mcp"
+  ],
+  "harnsy": ">=0.10.0",
+  "publisher_name": "harnsy",
+  "subtitle": "Makes plugins and cards; to install and run Buggregator hire the Buggregator app operator. Made by harnsy, not an official Buggregator product. A fictional AI character defined only by how it works; not based on any real person.",
+  "license_note": "Needs Buggregator 2.24.0 or newer, an independent open-source project you run yourself. No passages of its code or docs are included; commands and names are quoted as facts. Buggregator, PHPUnit, ESLint and other names belong to their owners; harnsy is not affiliated with or endorsed by them."
+}

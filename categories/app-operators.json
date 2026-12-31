@@ -12,6 +12,7 @@
     "harnsy/vectorcraft-operator",
     "harnsy/designcraft-operator",
     "harnsy/pendev-operator",
-    "harnsy/buggregator-operator"
+    "harnsy/buggregator-operator",
+    "harnsy/buggregator-plugin-author"
   ]
 }
