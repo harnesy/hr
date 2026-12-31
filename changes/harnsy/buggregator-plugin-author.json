@@ -1,0 +1,7 @@
+{
+  "1.0.0": [
+    "First version, for Buggregator 2.24.0 and newer: turns a webhook, a job result or other data of your project into a readable card.",
+    "Sets up cards for the tests and linters your project already has, and leaves you one command to run.",
+    "Repairs a plugin that stopped making cards. Asks before every save and keeps tokens and personal data out of plugins and tests."
+  ]
+}
